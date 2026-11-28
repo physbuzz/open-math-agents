@@ -1398,8 +1398,329 @@ theorem even_peak_multiplicity {L K P m : ℕ} (hK : 2 ≤ K) (hodd : K%2 = 1)
   have hc := card_le_card sub
   simpa [card_image_of_injOn inj] using hc
 
+/-- Upper half of the denominators in the paired slots. For even progression
+length K+1 its floor sum gives the exact eventual maximum degree. -/
+def evenSum (L K : ℕ) : ℕ := ∑ j ∈ range ((K+1)/2), L/(K-j)
+
+theorem even_peak_formula {L K P : ℕ} (hK : 2 ≤ K) (hodd : K%2=1)
+    (hP : 0<P) (hdiv : ∀ d, 0<d → d≤K → d∣P)
+    (hL : (K+1)*(2*P+1) ≤ L/2) : peak L K=evenSum L K := by
+  rw [peak_eq_center hK hP hdiv hL]
+  have rhs (r : ℕ) : half L K (L/2-r) ≤ evenSum L K := by
+    simp only [half,if_neg (by omega : ¬K%2=0),Nat.add_zero,evenSum]
+    apply sum_le_sum
+    intro j hj
+    have hj' := mem_range.mp hj
+    exact (pair_le_relaxed ..).trans (rounded L (L/2-r) (K-j) (by omega) (by omega)).1
+  apply le_antisymm (Finset.sup_le (fun r _ => rhs r))
+  let r := (L/2)%P
+  have hr : r<P := Nat.mod_lt _ hP
+  have hc := centered_bounds hL hr
+  have hrem := Nat.mod_add_div (L/2) P
+  have he : L/2-r = P*((L/2)/P) := by dsimp [r];omega
+  have exactHalf : half L K (L/2-r)=evenSum L K := by
+    simp only [half,if_neg (by omega : ¬K%2=0),Nat.add_zero,evenSum]
+    apply sum_congr rfl
+    intro j hj
+    have hj' := mem_range.mp hj
+    rw [pair_central (by omega) hc.1 hc.2]
+    have dvd : K-j ∣ L/2-r := he ▸ dvd_mul_of_dvd_left (hdiv _ (by omega) (by omega)) _
+    unfold relaxed
+    rw [←Nat.add_div_of_dvd_right dvd]
+    congr 1;omega
+  rw [←exactHalf]
+  exact Finset.le_sup (f:=fun r => half L K (L/2-r)) (mem_range.mpr hr)
+
+lemma evenSum_increment (L K : ℕ) (_hK : 2 ≤ K) :
+    evenSum (L+1) K = evenSum L K+
+      ((range ((K+1)/2)).filter (fun j => K-j ∣ L+1)).card := by
+  unfold evenSum
+  have count : ((range ((K+1)/2)).filter (fun j => K-j ∣ L+1)).card =
+      ∑ j ∈ range ((K+1)/2), if K-j ∣ L+1 then 1 else 0 := by simp
+  rw [count,←sum_add_distrib]
+  apply sum_congr rfl
+  intro j hj
+  by_cases hd : K-j ∣ L+1
+  · rw [Nat.succ_div_of_dvd hd,if_pos hd]
+  · rw [Nat.succ_div_of_not_dvd hd,if_neg hd,Nat.add_zero]
+
+lemma evenSum_period {T K C M : ℕ} (hK : 2≤K) (hT : ∀ L≥M, evenSum (L+T) K=evenSum L K+C)
+    (P : ℕ) (hp : 0<P) (hd : ∀ j ∈ range ((K+1)/2), K-j ∣ P) :
+    ∀ j ∈ range ((K+1)/2), K-j ∣ T := by
+  let x := P*(M+2)-1
+  have bound : M+2 ≤ P*(M+2) := by
+    simpa using Nat.mul_le_mul_right (M+2) (show 1≤P by omega)
+  have xm : M≤x := by dsimp [x];omega
+  have xe : x+1=P*(M+2) := by dsimp [x];omega
+  have all : ∀ j ∈ range ((K+1)/2), K-j ∣ x+1 := by
+    intro j hj;rw [xe];exact dvd_mul_of_dvd_left (hd j hj) _
+  have a:=hT x xm
+  have b:=hT (x+1) (by omega)
+  rw [show x+1+T=x+T+1 by omega,evenSum_increment _ _ hK,evenSum_increment _ _ hK] at b
+  rw [filter_true_of_mem (fun j hj => all j hj)] at b
+  have eq : ((range ((K+1)/2)).filter (fun j => K-j∣x+T+1)).card
+      = (range ((K+1)/2)).card := by omega
+  have sets := eq_of_subset_of_card_le (filter_subset (fun j => K-j∣x+T+1) (range ((K+1)/2))) eq.ge
+  intro j hj
+  have mem : j∈(range ((K+1)/2)).filter (fun j => K-j∣x+T+1) := by rw [sets];exact hj
+  have dv:= (mem_filter.mp mem).2
+  rw [show x+T+1=(x+1)+T by omega] at dv
+  exact (Nat.dvd_add_right (all j hj)).mp dv
+
+/-- Exactly the common multiples of the upper-half denominators are eventual
+additive periods. Their least positive value is the lcm of these numbers. -/
+theorem even_period_iff {K T : ℕ} (hK : 2≤K) (hodd : K%2=1) :
+    (∃ C M, ∀ L≥M, peak (L+T) K=peak L K+C) ↔
+      ∀ j ∈ range ((K+1)/2), K-j∣T := by
+  let P:=K.factorial
+  have hp : 0<P := Nat.factorial_pos _
+  have hd : ∀ d, 0<d → d≤K → d∣P := fun d pos le => Nat.dvd_factorial pos le
+  let M:=2*((K+1)*(2*P+1))
+  have eq (L : ℕ) (hl : M≤L) : peak L K=evenSum L K :=
+    even_peak_formula hK hodd hp hd (by dsimp [M] at hl;omega)
+  constructor
+  · rintro ⟨C,N,h⟩
+    refine evenSum_period (C:=C) (M:=max N M) hK ?_ P hp ?_
+    · intro L hl
+      rw [←eq _ (by omega),←eq _ (by omega)]
+      exact h _ (by omega)
+    · intro j hj
+      have := mem_range.mp hj
+      exact hd _ (by omega) (by omega)
+  · intro ht
+    refine ⟨evenSum T K,M,?_⟩
+    intro L hl
+    rw [eq _ (by omega),eq _ hl]
+    unfold evenSum
+    rw [←sum_add_distrib]
+    exact sum_congr rfl (fun j hj => Nat.add_div_of_dvd_left (ht j hj))
+
+
+def oddSlope (h : ℕ) : ℚ :=
+  (∑ j ∈ range h, (1:ℚ)/(2*h-j:ℕ)) + 1/(2*(h:ℚ))
+
+lemma slope_expand (L h : ℕ) :
+    (L:ℚ)*oddSlope h = (∑ j ∈ range h, (L:ℚ)/(2*h-j:ℕ)) + (L:ℚ)/(2*(h:ℚ)) := by
+  simp [oddSlope,mul_add,mul_sum,div_eq_mul_inv]
+
+lemma floor_bound (x d : ℕ) (hd : 0<d) : ((x/d:ℕ):ℚ) ≤ (x:ℚ)/d := by
+  apply (le_div_iff₀ (by exact_mod_cast hd : 0 < (d:ℚ))).mpr
+  exact_mod_cast Nat.div_mul_le_self x d
+
+lemma floor_exact (x d : ℕ) (hd : 0<d) : ((x/d:ℕ):ℚ) = (x:ℚ)/d ↔ d∣x := by
+  rw [eq_div_iff (by exact_mod_cast hd.ne' : (d:ℚ)≠0)]
+  constructor
+  · intro h
+    have e : x/d*d=x := by exact_mod_cast h
+    exact ⟨x/d,by rw [Nat.mul_comm];exact e.symm⟩
+  · intro h
+    exact_mod_cast Nat.div_mul_cancel h
+
+lemma odd_max_rep (L h : ℕ) (hh : 0<h) :
+    ∃ a, 2*a≤L ∧ peak L (2*h)=oddHalf L h a := by
+  obtain ⟨x,hx,e⟩:=exists_mem_eq_sup _ (show (range (L+1)).Nonempty from ⟨0,mem_range.mpr (by omega)⟩) (degree L (2*h))
+  have le:=mem_range.mp hx
+  exact ⟨min x (L-x),by omega,e.trans (degree_odd L h x hh (by omega))⟩
+
+lemma pair_linear (L h j a : ℕ) (hj : j<h) (ha : 2*a≤L) :
+    (pair L (2*h) j a : ℚ) ≤ (L:ℚ)/(2*h-j:ℕ) := by
+  have m := (pair_le_relaxed L (2*h) j a).trans (rounded L a (2*h-j) (by omega) (by omega)).1
+  exact (show (pair L (2*h) j a : ℚ) ≤ ((L/(2*h-j):ℕ):ℚ) by exact_mod_cast m).trans
+    (floor_bound _ _ (by omega))
+
+lemma odd_central_ratio {L h a : ℕ} (hh : 0<h) :
+    (a:ℚ)/h ≤ (L:ℚ)/(2*h) ↔ 2*a≤L := by
+  have hr : (0:ℚ)<h := by exact_mod_cast hh
+  rw [div_le_div_iff₀ hr (by positivity)]
+  constructor
+  · intro hx
+    have : (2:ℚ)*a≤L := by nlinarith [mul_pos (show 0<(h:ℚ) from hr) (show 0<(1:ℚ) by decide)]
+    exact_mod_cast this
+  · intro hx
+    have : (2:ℚ)*a≤L := by exact_mod_cast hx
+    nlinarith [mul_nonneg (sub_nonneg.mpr this) hr.le]
+
+lemma odd_linear (L h : ℕ) (hh : 0<h) : (peak L (2*h):ℚ) ≤ (L:ℚ)*oddSlope h := by
+  obtain ⟨a,ha,e⟩:=odd_max_rep L h hh
+  rw [e,oddHalf,slope_expand,Nat.cast_add,Nat.cast_sum]
+  exact add_le_add (sum_le_sum (fun j hj=>pair_linear L h j a (mem_range.mp hj) ha))
+    ((floor_bound a h hh).trans ((odd_central_ratio hh).mpr ha))
+
+lemma midpoint_pair (a h j : ℕ) (hj : j<h) :
+    pair (2*a) (2*h) j a = a/(2*h-j)+a/(2*h-j) := by
+  rw [pair_central (W:=0) (by omega) (by simp) (by omega)]
+  simp [relaxed,show 2*a-a=a by omega]
+
+def oddGrid (h b : ℕ) : Prop := h∣b ∧ ∀ j<h, (2*h-j)∣b
+
+theorem odd_contact {L h : ℕ} (hh : 0<h) :
+    (peak L (2*h):ℚ) = (L:ℚ)*oddSlope h ↔
+       ∃ a, L=2*a ∧ oddGrid h a := by
+  have hr : (0:ℚ)<h := by exact_mod_cast hh
+  constructor
+  · intro contact
+    obtain ⟨a,ha,e⟩:=odd_max_rep L h hh
+    rw [e,oddHalf,slope_expand,Nat.cast_add,Nat.cast_sum] at contact
+    have each:=fun j (hj:j∈range h) => pair_linear L h j a (mem_range.mp hj) ha
+    have sums:=sum_le_sum each
+    have mid:=floor_bound a h hh
+    have cap:=(odd_central_ratio hh).mpr ha
+    have tight : (a:ℚ)/h=(L:ℚ)/(2*h) := by linarith
+    have ae : L=2*a := by
+      have := (div_eq_div_iff (by positivity : (h:ℚ)≠0) (by positivity : 2*(h:ℚ)≠0)).mp tight
+      have e' : (2:ℚ)*a=L := by
+        exact mul_right_cancel₀ hr.ne' (show (2*(a:ℚ))*h=(L:ℚ)*h by linarith only [this])
+      exact_mod_cast e'.symm
+    have middle : ((a/h:ℕ):ℚ)=(a:ℚ)/h := by linarith
+    refine ⟨a,ae,(floor_exact a h hh).mp middle,?_⟩
+    intro j hj
+    have eachEq : (pair L (2*h) j a:ℚ)=(L:ℚ)/(2*h-j:ℕ) := by
+      by_contra ne
+      have strict:=sum_lt_sum each ⟨j,mem_range.mpr hj,lt_of_le_of_ne (each j (mem_range.mpr hj)) ne⟩
+      linarith
+    rw [ae,midpoint_pair _ _ _ hj,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at eachEq
+    apply (floor_exact a (2*h-j) (by omega)).mp
+    linarith only [show 2*(a:ℚ)/(2*h-j:ℕ)=(a:ℚ)/(2*h-j:ℕ)+(a:ℚ)/(2*h-j:ℕ) by ring,eachEq]
+  · rintro ⟨a,rfl,dh,da⟩
+    apply le_antisymm (odd_linear _ h hh)
+    have val : degree (2*a) (2*h) a = oddHalf (2*a) h a := by
+      simpa [oddDegree,show 2*a-a=a by omega] using degree_odd (2*a) h a hh (by omega)
+    have lo : degree (2*a) (2*h) a ≤ peak (2*a) (2*h) :=
+      Finset.le_sup (f:=degree (2*a) (2*h)) (mem_range.mpr (by omega))
+    rw [val] at lo
+    apply le_trans _ (show (oddHalf (2*a) h a:ℚ) ≤ (peak (2*a) (2*h):ℚ) by exact_mod_cast lo)
+    apply le_of_eq
+    rw [slope_expand,oddHalf,Nat.cast_add,Nat.cast_sum,Nat.cast_mul,Nat.cast_ofNat]
+    congr 1
+    · apply sum_congr rfl
+      intro j hj
+      have hd:=mem_range.mp hj
+      rw [midpoint_pair _ _ _ hd,Nat.cast_add,(floor_exact a _ (by omega)).mpr (da j hd)]
+      ring
+    · rw [(floor_exact a h hh).mpr dh]
+      field_simp
+
+lemma upper_denoms {K b : ℕ} (_hK : 0<K)
+    (hi : ∀ e, K/2<e → e≤K → e∣b) : ∀ d, 0<d → d≤K → d∣b := by
+  intro d hd hdK
+  by_cases big : K/2 < d
+  · exact hi d big hdK
+  let e:=d*(K/d)
+  have de : d∣e := dvd_mul_right ..
+  have eq := Nat.mod_add_div K d
+  have rem := Nat.mod_lt K hd
+  have he : K/2 < e := by dsimp [e];omega
+  exact de.trans (hi _ he (by dsimp [e];omega))
+
+lemma oddGrid_all {h b : ℕ} (hh : 0<h) :
+    oddGrid h b ↔ ∀ d, 0<d → d≤2*h → d∣b := by
+  constructor
+  · rintro ⟨_,half⟩
+    apply upper_denoms (by omega : 0<2*h)
+    intro e he he'
+    have j : 2*h-e<h := by omega
+    simpa [show 2*h-(2*h-e)=e by omega] using half _ j
+  · intro a
+    exact ⟨a _ hh (by omega),fun j hj => a _ (by omega) (by omega)⟩
+
+lemma additive_slope {f : ℕ → ℕ} {D T C N : ℕ} {s : ℚ} (hd : 0<D)
+    (ray : ∀ n, (f (D*n):ℚ)=(D*n:ℕ)*s)
+    (period : ∀ n≥N, f (n+T)=f n+C) : (C:ℚ)=(T:ℚ)*s := by
+  let m:=D*(N+1)
+  have hm : N ≤ m := by
+    have h:=Nat.mul_le_mul_right (N+1) (show 1≤D by omega)
+    change N ≤ D*(N+1);simp only [one_mul] at h;omega
+  have iter (q : ℕ) : f (m+q*T)=f m+q*C := by
+    induction q with
+    | zero => simp
+    | succ q ih =>
+      rw [Nat.succ_mul,Nat.succ_mul,←Nat.add_assoc,period _ (by omega),ih]
+      omega
+  have it : (f (m+D*T):ℚ)=(f m:ℚ)+(D:ℚ)*C := by exact_mod_cast iter D
+  have mx : m+D*T=D*(N+1+T) := by dsimp [m];ring
+  rw [mx,ray,show m=D*(N+1) by rfl,ray] at it
+  push_cast at it
+  exact mul_left_cancel₀ (by exact_mod_cast hd.ne' : (D:ℚ)≠0)
+    (show (D:ℚ)*C=D*((T:ℚ)*s) by linarith only [it])
+
+/-- For odd progression length 2h+1 the least positive additive period is
+twice lcm(1,...,2h). All periods, including zero, are classified here. -/
+theorem odd_period_iff {h T : ℕ} (hh : 0<h) :
+    (∃ C M, ∀ L≥M, peak (L+T) (2*h)=peak L (2*h)+C) ↔
+      2*Nat.lcmUpto (2*h) ∣ T := by
+  let P := Nat.lcmUpto (2*h)
+  have pos : 0<P := Nat.lcmUpto_pos _
+  have divP {d : ℕ} (hd : 0<d) (he : d≤2*h) : d∣P :=
+    Finset.dvd_lcm (f:=id) (mem_Icc.mpr ⟨hd,he⟩)
+  have grid (n : ℕ) : oddGrid h (P*n) :=
+    (oddGrid_all hh).mpr (fun d hd he => dvd_mul_of_dvd_left (divP hd he) _)
+  have ray (n : ℕ) : (peak ((2*P)*n) (2*h):ℚ)=((2*P)*n:ℕ)*oddSlope h :=
+    (odd_contact hh).mpr ⟨P*n,by ring,grid n⟩
+  constructor
+  · rintro ⟨C,N,period⟩
+    have slope := additive_slope (f:=fun L => peak L (2*h)) (by omega : 0<2*P) ray period
+    let m:=(2*P)*(N+1)
+    have hn : N ≤ m := by
+      have he:=Nat.mul_le_mul_right (N+1) (show 1≤2*P by omega)
+      dsimp [m];simp only [one_mul] at he;omega
+    have eq : (peak (m+T) (2*h):ℚ)=(m+T:ℕ)*oddSlope h := by
+      rw [period m hn,Nat.cast_add,show m=(2*P)*(N+1) by rfl,ray,slope,Nat.cast_add]
+      ring
+    obtain ⟨b,eb,gb⟩:=(odd_contact hh).mp eq
+    have pb : P∣b := by
+      apply Finset.lcm_dvd;intro d hd
+      exact (oddGrid_all hh).mp gb d (mem_Icc.mp hd).1 (mem_Icc.mp hd).2
+    have dvd : 2*P ∣ m+T := eb ▸ Nat.mul_dvd_mul_left 2 pb
+    exact (Nat.dvd_add_right (show 2*P ∣ m from dvd_mul_right ..)).mp dvd
+  · rintro ⟨q,hq⟩
+    by_cases hz : q=0
+    · subst q;simp at hq;subst T;exact ⟨0,0,by simp⟩
+    let b:=P*q
+    have hb : 0<b := Nat.mul_pos pos (by omega)
+    have ht : T=2*b := by dsimp [b];rw [hq];ring
+    have hd : ∀ d, 0<d → d≤2*h → d∣b := fun d h1 h2 =>
+      dvd_mul_of_dvd_left (divP h1 h2) _
+    refine ⟨jump (2*h) b,2*((2*h+1)*(2*b+1)),?_⟩
+    intro L hl
+    rw [ht]
+    exact peak_shift (by omega) hb hd (by omega)
+
+
+theorem even_lcm_period_iff {K T : ℕ} (hK : 2≤K) (hodd : K%2=1) :
+    (∃ C M, ∀ L≥M, peak (L+T) K=peak L K+C) ↔ Nat.lcmUpto K ∣ T := by
+  rw [even_period_iff hK hodd]
+  constructor
+  · intro h
+    apply Finset.lcm_dvd
+    intro d hd
+    apply upper_denoms (by omega : 0<K) _ d (mem_Icc.mp hd).1 (mem_Icc.mp hd).2
+    intro e hlow hhigh
+    have hj : K-e ∈ range ((K+1)/2) := mem_range.mpr (by omega)
+    simpa [show K-(K-e)=e by omega] using h (K-e) hj
+  · intro h j hj
+    have := mem_range.mp hj
+    have d : K-j ∣ Nat.lcmUpto K :=
+      Finset.dvd_lcm (f:=id) (mem_Icc.mpr ⟨by omega,by omega⟩)
+    exact d.trans h
+
+/-- The maximum number of progressions through a point has an eventual
+additive period T exactly when T is divisible by the indicated integer.
+The progression length is K+1 and the ground interval has L+1 points. -/
+theorem peak_period_iff {K T : ℕ} (hK : 2≤K) :
+    (∃ C M, ∀ L≥M, peak (L+T) K=peak L K+C) ↔
+      (if K%2=0 then 2*Nat.lcmUpto K else Nat.lcmUpto K) ∣ T := by
+  by_cases e : K%2=0
+  · rw [if_pos e]
+    obtain ⟨h,rfl⟩ : ∃ h, K=2*h := ⟨K/2,by omega⟩
+    exact odd_period_iff (by omega)
+  · rw [if_neg e]
+    exact even_lcm_period_iff hK (by omega)
+
 end APDegrees
 #print axioms APDegrees.five_term_period_sharp
 #print axioms APDegrees.five_term_last_exception
 #print axioms APDegrees.five_all_periods
 #print axioms APDegrees.even_peak_multiplicity
+#print axioms APDegrees.odd_contact
+#print axioms APDegrees.even_peak_formula
+#print axioms APDegrees.peak_period_iff
