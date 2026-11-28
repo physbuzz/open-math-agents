@@ -1,0 +1,121 @@
+[
+  {
+    "p": 7,
+    "n": 43,
+    "differences": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cnf_sha256": "2c651d80ef274fd5fe08f41052711a2f69abbd3515e0ee0a07ee5ad81e076ca6",
+    "lrat_sha256": "ecfa499f60c3f5348017740383efb9992e380fa5951aa9af50fa3c85d5f251a6",
+    "check": "VERIFIED 1749 clauses and 471 LRAT actions"
+  },
+  {
+    "p": 11,
+    "n": 111,
+    "differences": [
+      1,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cnf_sha256": "8db13c8196a9b2a66bbcd4649f242ca9317e603d29c5cbff8efa767b4bd578da",
+    "lrat_sha256": "b4b8d7fee5deb263d11cbc30a36ae25bbc92932e22ea2c8e9019413f58a2e772",
+    "check": "VERIFIED 5249 clauses and 2566 LRAT actions"
+  },
+  {
+    "p": 13,
+    "n": 157,
+    "differences": [
+      1,
+      10,
+      11,
+      12,
+      13
+    ],
+    "cnf_sha256": "60ae8a1cce377233e474ab0f7c6f027c32c9539272fc6b264f719d5468459fdd",
+    "lrat_sha256": "58405e88bc7d64416e5f3fb0eca26c5d1a61868905ca8e5b185972b6e8b90138",
+    "check": "VERIFIED 7857 clauses and 8487 LRAT actions"
+  },
+  {
+    "p": 17,
+    "n": 273,
+    "differences": [
+      1,
+      14,
+      15,
+      16,
+      17
+    ],
+    "cnf_sha256": "30e21cbee651a58f54a65b96434d7bcf11047f87d16aeb70fb307ff6abf7785e",
+    "lrat_sha256": "23298b6bf0b362f7ec667ce49bbc199b3b1aabb4f55b4f4addee44584242e1fd",
+    "check": "VERIFIED 15041 clauses and 34444 LRAT actions"
+  },
+  {
+    "p": 19,
+    "n": 343,
+    "differences": [
+      1,
+      16,
+      17,
+      18,
+      19
+    ],
+    "cnf_sha256": "13787ab21734885ae38f880c6fec5f399ef59e69f3bde9db575f81f87999e7d8",
+    "lrat_sha256": "ba5b3f1bb14da492ddc4e0267b330b1a5b4714ae4371409c78464ba25cbb643c",
+    "check": "VERIFIED 19713 clauses and 63219 LRAT actions"
+  },
+  {
+    "p": 23,
+    "n": 507,
+    "differences": [
+      1,
+      20,
+      21,
+      22,
+      23
+    ],
+    "cnf_sha256": "80e2d4b9eed04d7d8b51ec7fdac8c0d3738783a12c62d1286a99f37d2abd7fa1",
+    "lrat_sha256": "ebffbb80533a10179c1154df4fd9dd8b00172b3413ecbc4fe3ebf07138d3fc28",
+    "check": "VERIFIED 31457 clauses and 111235 LRAT actions"
+  },
+  {
+    "p": 29,
+    "n": 813,
+    "differences": [
+      1,
+      26,
+      27,
+      28,
+      29
+    ],
+    "cnf_sha256": "130c8fa68d954d02684c149a33e33ef2c03d25ee316587cb3bd46d5d563c74b7",
+    "lrat_sha256": "f39a1669ec369b3f904b3c3174c40dd036eaa41184ad45fb1790cf02fea374a8",
+    "check": "VERIFIED 55793 clauses and 351310 LRAT actions"
+  },
+  {
+    "p": 31,
+    "n": 931,
+    "differences": [
+      1,
+      28,
+      29,
+      30,
+      31
+    ],
+    "cnf_sha256": "6c348d77e057e36366c3653af3cd85a166457074d4f40904071eaf0c40a8d73f",
+    "lrat_sha256": "f90a587df2e04e5e4e1ca03a6351782e5f01842dc8e645962d2d566a6009cf3c",
+    "check": "VERIFIED 65889 clauses and 434721 LRAT actions"
+  },
+  {
+    "p": 37,
+    "n": 1333,
+    "cnf_sha256": "c31c550b23806d3ffab94666d93f530d4e7cd37d796ec303b00c6a3eb150b91b",
+    "lrat_sha256": "13c6edf4efe1e7031cd30f819e989ed85c9f9ee2a9c68a666eb2cc6d37b7e53d",
+    "check": "VERIFIED 1523547 clauses and 1511657 LRAT actions"
+  }
+]
