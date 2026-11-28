@@ -452,4 +452,700 @@ theorem five_term_period {L : ℕ} (hL : 250≤L) : peak (L+24) 4 = peak L 4 + 2
   rw [←hj]
   exact peak_shift (K := 4) (P := 12) (by decide) (by decide) hd (by omega)
 
+
+
+/-- A specialization allowing the small initial range to be checked directly.
+All five slots are evaluated, including both end positions of a progression. -/
+def fiveAt (L x : ℕ) : ℕ :=
+  let y := L-x
+  y/4 + min x (y/3) + min (x/2) (y/2) + min (x/3) y + x/4
+
+theorem fiveAt_eq (L x : ℕ) : fiveAt L x = degree L 4 x := by
+  simp [fiveAt,degree,slot,Finset.sum_range_succ]
+
+def belowAll (f : ℕ → Bool) : ℕ → Bool
+  | 0 => true
+  | n+1 => f n && belowAll f n
+
+theorem of_belowAll {f : ℕ → Bool} {n : ℕ} (h : belowAll f n = true) :
+    ∀ x < n, f x = true := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rw [belowAll,Bool.and_eq_true] at h
+    intro x hx
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hx with hx|rfl
+    · exact ih h.2 _ hx
+    · exact h.1
+
+theorem five_cert (L v w : ℕ) (hw : w ≤ L) (hv : fiveAt L w = v)
+    (hu : belowAll (fun x => decide (fiveAt L x ≤ v)) (L+1) = true) : peak L 4 = v := by
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro i hi
+    rw [←fiveAt_eq]
+    exact of_decide_eq_true (of_belowAll hu i (mem_range.mp hi))
+  · rw [←hv,fiveAt_eq]
+    exact Finset.le_sup (f := degree L 4) (mem_range.mpr (by omega : w<L+1))
+
+private theorem value0 : peak 0 4 = 0 := five_cert 0 0 0 (by decide) (by decide) (by decide +kernel)
+private theorem value1 : peak 1 4 = 0 := five_cert 1 0 1 (by decide) (by decide) (by decide +kernel)
+private theorem value2 : peak 2 4 = 0 := five_cert 2 0 2 (by decide) (by decide) (by decide +kernel)
+private theorem value3 : peak 3 4 = 0 := five_cert 3 0 3 (by decide) (by decide) (by decide +kernel)
+private theorem value4 : peak 4 4 = 1 := five_cert 4 1 4 (by decide) (by decide) (by decide +kernel)
+private theorem value5 : peak 5 4 = 2 := five_cert 5 2 4 (by decide) (by decide) (by decide +kernel)
+private theorem value6 : peak 6 4 = 3 := five_cert 6 3 4 (by decide) (by decide) (by decide +kernel)
+private theorem value7 : peak 7 4 = 4 := five_cert 7 4 4 (by decide) (by decide) (by decide +kernel)
+private theorem value8 : peak 8 4 = 6 := five_cert 8 6 4 (by decide) (by decide) (by decide +kernel)
+private theorem value9 : peak 9 4 = 6 := five_cert 9 6 5 (by decide) (by decide) (by decide +kernel)
+private theorem value10 : peak 10 4 = 7 := five_cert 10 7 6 (by decide) (by decide) (by decide +kernel)
+private theorem value11 : peak 11 4 = 7 := five_cert 11 7 7 (by decide) (by decide) (by decide +kernel)
+private theorem value12 : peak 12 4 = 9 := five_cert 12 9 6 (by decide) (by decide) (by decide +kernel)
+private theorem value13 : peak 13 4 = 9 := five_cert 13 9 9 (by decide) (by decide) (by decide +kernel)
+private theorem value14 : peak 14 4 = 10 := five_cert 14 10 8 (by decide) (by decide) (by decide +kernel)
+private theorem value15 : peak 15 4 = 11 := five_cert 15 11 9 (by decide) (by decide) (by decide +kernel)
+private theorem value16 : peak 16 4 = 12 := five_cert 16 12 8 (by decide) (by decide) (by decide +kernel)
+private theorem value17 : peak 17 4 = 13 := five_cert 17 13 9 (by decide) (by decide) (by decide +kernel)
+private theorem value18 : peak 18 4 = 14 := five_cert 18 14 9 (by decide) (by decide) (by decide +kernel)
+private theorem value19 : peak 19 4 = 14 := five_cert 19 14 10 (by decide) (by decide) (by decide +kernel)
+private theorem value20 : peak 20 4 = 15 := five_cert 20 15 12 (by decide) (by decide) (by decide +kernel)
+private theorem value21 : peak 21 4 = 16 := five_cert 21 16 12 (by decide) (by decide) (by decide +kernel)
+private theorem value22 : peak 22 4 = 17 := five_cert 22 17 12 (by decide) (by decide) (by decide +kernel)
+private theorem value23 : peak 23 4 = 17 := five_cert 23 17 13 (by decide) (by decide) (by decide +kernel)
+private theorem value24 : peak 24 4 = 20 := five_cert 24 20 12 (by decide) (by decide) (by decide +kernel)
+private theorem value25 : peak 25 4 = 20 := five_cert 25 20 13 (by decide) (by decide) (by decide +kernel)
+private theorem value26 : peak 26 4 = 20 := five_cert 26 20 14 (by decide) (by decide) (by decide +kernel)
+private theorem value27 : peak 27 4 = 21 := five_cert 27 21 15 (by decide) (by decide) (by decide +kernel)
+private theorem value28 : peak 28 4 = 22 := five_cert 28 22 16 (by decide) (by decide) (by decide +kernel)
+private theorem value29 : peak 29 4 = 22 := five_cert 29 22 17 (by decide) (by decide) (by decide +kernel)
+private theorem value30 : peak 30 4 = 23 := five_cert 30 23 18 (by decide) (by decide) (by decide +kernel)
+private theorem value31 : peak 31 4 = 24 := five_cert 31 24 16 (by decide) (by decide) (by decide +kernel)
+private theorem value32 : peak 32 4 = 26 := five_cert 32 26 16 (by decide) (by decide) (by decide +kernel)
+private theorem value33 : peak 33 4 = 26 := five_cert 33 26 17 (by decide) (by decide) (by decide +kernel)
+private theorem value34 : peak 34 4 = 27 := five_cert 34 27 18 (by decide) (by decide) (by decide +kernel)
+private theorem value35 : peak 35 4 = 27 := five_cert 35 27 19 (by decide) (by decide) (by decide +kernel)
+private theorem value36 : peak 36 4 = 29 := five_cert 36 29 18 (by decide) (by decide) (by decide +kernel)
+private theorem value37 : peak 37 4 = 29 := five_cert 37 29 21 (by decide) (by decide) (by decide +kernel)
+private theorem value38 : peak 38 4 = 30 := five_cert 38 30 20 (by decide) (by decide) (by decide +kernel)
+private theorem value39 : peak 39 4 = 31 := five_cert 39 31 21 (by decide) (by decide) (by decide +kernel)
+private theorem value40 : peak 40 4 = 32 := five_cert 40 32 20 (by decide) (by decide) (by decide +kernel)
+private theorem value41 : peak 41 4 = 33 := five_cert 41 33 21 (by decide) (by decide) (by decide +kernel)
+private theorem value42 : peak 42 4 = 34 := five_cert 42 34 21 (by decide) (by decide) (by decide +kernel)
+private theorem value43 : peak 43 4 = 34 := five_cert 43 34 22 (by decide) (by decide) (by decide +kernel)
+private theorem value44 : peak 44 4 = 35 := five_cert 44 35 24 (by decide) (by decide) (by decide +kernel)
+private theorem value45 : peak 45 4 = 36 := five_cert 45 36 24 (by decide) (by decide) (by decide +kernel)
+private theorem value46 : peak 46 4 = 37 := five_cert 46 37 24 (by decide) (by decide) (by decide +kernel)
+private theorem value47 : peak 47 4 = 37 := five_cert 47 37 25 (by decide) (by decide) (by decide +kernel)
+private theorem value48 : peak 48 4 = 40 := five_cert 48 40 24 (by decide) (by decide) (by decide +kernel)
+private theorem value49 : peak 49 4 = 40 := five_cert 49 40 25 (by decide) (by decide) (by decide +kernel)
+private theorem value50 : peak 50 4 = 40 := five_cert 50 40 26 (by decide) (by decide) (by decide +kernel)
+private theorem value51 : peak 51 4 = 41 := five_cert 51 41 27 (by decide) (by decide) (by decide +kernel)
+private theorem value52 : peak 52 4 = 42 := five_cert 52 42 28 (by decide) (by decide) (by decide +kernel)
+private theorem value53 : peak 53 4 = 42 := five_cert 53 42 29 (by decide) (by decide) (by decide +kernel)
+private theorem value54 : peak 54 4 = 43 := five_cert 54 43 30 (by decide) (by decide) (by decide +kernel)
+private theorem value55 : peak 55 4 = 44 := five_cert 55 44 28 (by decide) (by decide) (by decide +kernel)
+private theorem value56 : peak 56 4 = 46 := five_cert 56 46 28 (by decide) (by decide) (by decide +kernel)
+private theorem value57 : peak 57 4 = 46 := five_cert 57 46 29 (by decide) (by decide) (by decide +kernel)
+private theorem value58 : peak 58 4 = 47 := five_cert 58 47 30 (by decide) (by decide) (by decide +kernel)
+private theorem value59 : peak 59 4 = 47 := five_cert 59 47 31 (by decide) (by decide) (by decide +kernel)
+private theorem value60 : peak 60 4 = 49 := five_cert 60 49 30 (by decide) (by decide) (by decide +kernel)
+private theorem value61 : peak 61 4 = 49 := five_cert 61 49 33 (by decide) (by decide) (by decide +kernel)
+private theorem value62 : peak 62 4 = 50 := five_cert 62 50 32 (by decide) (by decide) (by decide +kernel)
+private theorem value63 : peak 63 4 = 51 := five_cert 63 51 33 (by decide) (by decide) (by decide +kernel)
+private theorem value64 : peak 64 4 = 52 := five_cert 64 52 32 (by decide) (by decide) (by decide +kernel)
+private theorem value65 : peak 65 4 = 53 := five_cert 65 53 33 (by decide) (by decide) (by decide +kernel)
+private theorem value66 : peak 66 4 = 54 := five_cert 66 54 33 (by decide) (by decide) (by decide +kernel)
+private theorem value67 : peak 67 4 = 54 := five_cert 67 54 34 (by decide) (by decide) (by decide +kernel)
+private theorem value68 : peak 68 4 = 55 := five_cert 68 55 36 (by decide) (by decide) (by decide +kernel)
+private theorem value69 : peak 69 4 = 56 := five_cert 69 56 36 (by decide) (by decide) (by decide +kernel)
+private theorem value70 : peak 70 4 = 57 := five_cert 70 57 36 (by decide) (by decide) (by decide +kernel)
+private theorem value71 : peak 71 4 = 57 := five_cert 71 57 37 (by decide) (by decide) (by decide +kernel)
+private theorem value72 : peak 72 4 = 60 := five_cert 72 60 36 (by decide) (by decide) (by decide +kernel)
+private theorem value73 : peak 73 4 = 60 := five_cert 73 60 37 (by decide) (by decide) (by decide +kernel)
+private theorem value74 : peak 74 4 = 60 := five_cert 74 60 38 (by decide) (by decide) (by decide +kernel)
+private theorem value75 : peak 75 4 = 61 := five_cert 75 61 39 (by decide) (by decide) (by decide +kernel)
+private theorem value76 : peak 76 4 = 62 := five_cert 76 62 40 (by decide) (by decide) (by decide +kernel)
+private theorem value77 : peak 77 4 = 62 := five_cert 77 62 41 (by decide) (by decide) (by decide +kernel)
+private theorem value78 : peak 78 4 = 63 := five_cert 78 63 42 (by decide) (by decide) (by decide +kernel)
+private theorem value79 : peak 79 4 = 64 := five_cert 79 64 40 (by decide) (by decide) (by decide +kernel)
+private theorem value80 : peak 80 4 = 66 := five_cert 80 66 40 (by decide) (by decide) (by decide +kernel)
+private theorem value81 : peak 81 4 = 66 := five_cert 81 66 41 (by decide) (by decide) (by decide +kernel)
+private theorem value82 : peak 82 4 = 67 := five_cert 82 67 42 (by decide) (by decide) (by decide +kernel)
+private theorem value83 : peak 83 4 = 67 := five_cert 83 67 43 (by decide) (by decide) (by decide +kernel)
+private theorem value84 : peak 84 4 = 69 := five_cert 84 69 42 (by decide) (by decide) (by decide +kernel)
+private theorem value85 : peak 85 4 = 69 := five_cert 85 69 45 (by decide) (by decide) (by decide +kernel)
+private theorem value86 : peak 86 4 = 70 := five_cert 86 70 44 (by decide) (by decide) (by decide +kernel)
+private theorem value87 : peak 87 4 = 71 := five_cert 87 71 45 (by decide) (by decide) (by decide +kernel)
+private theorem value88 : peak 88 4 = 72 := five_cert 88 72 44 (by decide) (by decide) (by decide +kernel)
+private theorem value89 : peak 89 4 = 73 := five_cert 89 73 45 (by decide) (by decide) (by decide +kernel)
+private theorem value90 : peak 90 4 = 74 := five_cert 90 74 45 (by decide) (by decide) (by decide +kernel)
+private theorem value91 : peak 91 4 = 74 := five_cert 91 74 46 (by decide) (by decide) (by decide +kernel)
+private theorem value92 : peak 92 4 = 75 := five_cert 92 75 48 (by decide) (by decide) (by decide +kernel)
+private theorem value93 : peak 93 4 = 76 := five_cert 93 76 48 (by decide) (by decide) (by decide +kernel)
+private theorem value94 : peak 94 4 = 77 := five_cert 94 77 48 (by decide) (by decide) (by decide +kernel)
+private theorem value95 : peak 95 4 = 77 := five_cert 95 77 49 (by decide) (by decide) (by decide +kernel)
+private theorem value96 : peak 96 4 = 80 := five_cert 96 80 48 (by decide) (by decide) (by decide +kernel)
+private theorem value97 : peak 97 4 = 80 := five_cert 97 80 49 (by decide) (by decide) (by decide +kernel)
+private theorem value98 : peak 98 4 = 80 := five_cert 98 80 50 (by decide) (by decide) (by decide +kernel)
+private theorem value99 : peak 99 4 = 81 := five_cert 99 81 51 (by decide) (by decide) (by decide +kernel)
+private theorem value100 : peak 100 4 = 82 := five_cert 100 82 52 (by decide) (by decide) (by decide +kernel)
+private theorem value101 : peak 101 4 = 82 := five_cert 101 82 53 (by decide) (by decide) (by decide +kernel)
+private theorem value102 : peak 102 4 = 83 := five_cert 102 83 54 (by decide) (by decide) (by decide +kernel)
+private theorem value103 : peak 103 4 = 84 := five_cert 103 84 52 (by decide) (by decide) (by decide +kernel)
+private theorem value104 : peak 104 4 = 86 := five_cert 104 86 52 (by decide) (by decide) (by decide +kernel)
+private theorem value105 : peak 105 4 = 86 := five_cert 105 86 53 (by decide) (by decide) (by decide +kernel)
+private theorem value106 : peak 106 4 = 87 := five_cert 106 87 54 (by decide) (by decide) (by decide +kernel)
+private theorem value107 : peak 107 4 = 87 := five_cert 107 87 55 (by decide) (by decide) (by decide +kernel)
+private theorem value108 : peak 108 4 = 89 := five_cert 108 89 54 (by decide) (by decide) (by decide +kernel)
+private theorem value109 : peak 109 4 = 89 := five_cert 109 89 57 (by decide) (by decide) (by decide +kernel)
+private theorem value110 : peak 110 4 = 90 := five_cert 110 90 56 (by decide) (by decide) (by decide +kernel)
+private theorem value111 : peak 111 4 = 91 := five_cert 111 91 57 (by decide) (by decide) (by decide +kernel)
+private theorem value112 : peak 112 4 = 92 := five_cert 112 92 56 (by decide) (by decide) (by decide +kernel)
+private theorem value113 : peak 113 4 = 93 := five_cert 113 93 57 (by decide) (by decide) (by decide +kernel)
+private theorem value114 : peak 114 4 = 94 := five_cert 114 94 57 (by decide) (by decide) (by decide +kernel)
+private theorem value115 : peak 115 4 = 94 := five_cert 115 94 58 (by decide) (by decide) (by decide +kernel)
+private theorem value116 : peak 116 4 = 95 := five_cert 116 95 60 (by decide) (by decide) (by decide +kernel)
+private theorem value117 : peak 117 4 = 96 := five_cert 117 96 60 (by decide) (by decide) (by decide +kernel)
+private theorem value118 : peak 118 4 = 97 := five_cert 118 97 60 (by decide) (by decide) (by decide +kernel)
+private theorem value119 : peak 119 4 = 97 := five_cert 119 97 61 (by decide) (by decide) (by decide +kernel)
+private theorem value120 : peak 120 4 = 100 := five_cert 120 100 60 (by decide) (by decide) (by decide +kernel)
+private theorem value121 : peak 121 4 = 100 := five_cert 121 100 61 (by decide) (by decide) (by decide +kernel)
+private theorem value122 : peak 122 4 = 100 := five_cert 122 100 62 (by decide) (by decide) (by decide +kernel)
+private theorem value123 : peak 123 4 = 101 := five_cert 123 101 63 (by decide) (by decide) (by decide +kernel)
+private theorem value124 : peak 124 4 = 102 := five_cert 124 102 64 (by decide) (by decide) (by decide +kernel)
+private theorem value125 : peak 125 4 = 102 := five_cert 125 102 65 (by decide) (by decide) (by decide +kernel)
+private theorem value126 : peak 126 4 = 103 := five_cert 126 103 66 (by decide) (by decide) (by decide +kernel)
+private theorem value127 : peak 127 4 = 104 := five_cert 127 104 64 (by decide) (by decide) (by decide +kernel)
+private theorem value128 : peak 128 4 = 106 := five_cert 128 106 64 (by decide) (by decide) (by decide +kernel)
+private theorem value129 : peak 129 4 = 106 := five_cert 129 106 65 (by decide) (by decide) (by decide +kernel)
+private theorem value130 : peak 130 4 = 107 := five_cert 130 107 66 (by decide) (by decide) (by decide +kernel)
+private theorem value131 : peak 131 4 = 107 := five_cert 131 107 67 (by decide) (by decide) (by decide +kernel)
+private theorem value132 : peak 132 4 = 109 := five_cert 132 109 66 (by decide) (by decide) (by decide +kernel)
+private theorem value133 : peak 133 4 = 109 := five_cert 133 109 69 (by decide) (by decide) (by decide +kernel)
+private theorem value134 : peak 134 4 = 110 := five_cert 134 110 68 (by decide) (by decide) (by decide +kernel)
+private theorem value135 : peak 135 4 = 111 := five_cert 135 111 69 (by decide) (by decide) (by decide +kernel)
+private theorem value136 : peak 136 4 = 112 := five_cert 136 112 68 (by decide) (by decide) (by decide +kernel)
+private theorem value137 : peak 137 4 = 113 := five_cert 137 113 69 (by decide) (by decide) (by decide +kernel)
+private theorem value138 : peak 138 4 = 114 := five_cert 138 114 69 (by decide) (by decide) (by decide +kernel)
+private theorem value139 : peak 139 4 = 114 := five_cert 139 114 70 (by decide) (by decide) (by decide +kernel)
+private theorem value140 : peak 140 4 = 115 := five_cert 140 115 72 (by decide) (by decide) (by decide +kernel)
+private theorem value141 : peak 141 4 = 116 := five_cert 141 116 72 (by decide) (by decide) (by decide +kernel)
+private theorem value142 : peak 142 4 = 117 := five_cert 142 117 72 (by decide) (by decide) (by decide +kernel)
+private theorem value143 : peak 143 4 = 117 := five_cert 143 117 73 (by decide) (by decide) (by decide +kernel)
+private theorem value144 : peak 144 4 = 120 := five_cert 144 120 72 (by decide) (by decide) (by decide +kernel)
+private theorem value145 : peak 145 4 = 120 := five_cert 145 120 73 (by decide) (by decide) (by decide +kernel)
+private theorem value146 : peak 146 4 = 120 := five_cert 146 120 74 (by decide) (by decide) (by decide +kernel)
+private theorem value147 : peak 147 4 = 121 := five_cert 147 121 75 (by decide) (by decide) (by decide +kernel)
+private theorem value148 : peak 148 4 = 122 := five_cert 148 122 76 (by decide) (by decide) (by decide +kernel)
+private theorem value149 : peak 149 4 = 122 := five_cert 149 122 77 (by decide) (by decide) (by decide +kernel)
+private theorem value150 : peak 150 4 = 123 := five_cert 150 123 78 (by decide) (by decide) (by decide +kernel)
+private theorem value151 : peak 151 4 = 124 := five_cert 151 124 76 (by decide) (by decide) (by decide +kernel)
+private theorem value152 : peak 152 4 = 126 := five_cert 152 126 76 (by decide) (by decide) (by decide +kernel)
+private theorem value153 : peak 153 4 = 126 := five_cert 153 126 77 (by decide) (by decide) (by decide +kernel)
+private theorem value154 : peak 154 4 = 127 := five_cert 154 127 78 (by decide) (by decide) (by decide +kernel)
+private theorem value155 : peak 155 4 = 127 := five_cert 155 127 79 (by decide) (by decide) (by decide +kernel)
+private theorem value156 : peak 156 4 = 129 := five_cert 156 129 78 (by decide) (by decide) (by decide +kernel)
+private theorem value157 : peak 157 4 = 129 := five_cert 157 129 81 (by decide) (by decide) (by decide +kernel)
+private theorem value158 : peak 158 4 = 130 := five_cert 158 130 80 (by decide) (by decide) (by decide +kernel)
+private theorem value159 : peak 159 4 = 131 := five_cert 159 131 81 (by decide) (by decide) (by decide +kernel)
+private theorem value160 : peak 160 4 = 132 := five_cert 160 132 80 (by decide) (by decide) (by decide +kernel)
+private theorem value161 : peak 161 4 = 133 := five_cert 161 133 81 (by decide) (by decide) (by decide +kernel)
+private theorem value162 : peak 162 4 = 134 := five_cert 162 134 81 (by decide) (by decide) (by decide +kernel)
+private theorem value163 : peak 163 4 = 134 := five_cert 163 134 82 (by decide) (by decide) (by decide +kernel)
+private theorem value164 : peak 164 4 = 135 := five_cert 164 135 84 (by decide) (by decide) (by decide +kernel)
+private theorem value165 : peak 165 4 = 136 := five_cert 165 136 84 (by decide) (by decide) (by decide +kernel)
+private theorem value166 : peak 166 4 = 137 := five_cert 166 137 84 (by decide) (by decide) (by decide +kernel)
+private theorem value167 : peak 167 4 = 137 := five_cert 167 137 85 (by decide) (by decide) (by decide +kernel)
+private theorem value168 : peak 168 4 = 140 := five_cert 168 140 84 (by decide) (by decide) (by decide +kernel)
+private theorem value169 : peak 169 4 = 140 := five_cert 169 140 85 (by decide) (by decide) (by decide +kernel)
+private theorem value170 : peak 170 4 = 140 := five_cert 170 140 86 (by decide) (by decide) (by decide +kernel)
+private theorem value171 : peak 171 4 = 141 := five_cert 171 141 87 (by decide) (by decide) (by decide +kernel)
+private theorem value172 : peak 172 4 = 142 := five_cert 172 142 88 (by decide) (by decide) (by decide +kernel)
+private theorem value173 : peak 173 4 = 142 := five_cert 173 142 89 (by decide) (by decide) (by decide +kernel)
+private theorem value174 : peak 174 4 = 143 := five_cert 174 143 90 (by decide) (by decide) (by decide +kernel)
+private theorem value175 : peak 175 4 = 144 := five_cert 175 144 88 (by decide) (by decide) (by decide +kernel)
+private theorem value176 : peak 176 4 = 146 := five_cert 176 146 88 (by decide) (by decide) (by decide +kernel)
+private theorem value177 : peak 177 4 = 146 := five_cert 177 146 89 (by decide) (by decide) (by decide +kernel)
+private theorem value178 : peak 178 4 = 147 := five_cert 178 147 90 (by decide) (by decide) (by decide +kernel)
+private theorem value179 : peak 179 4 = 147 := five_cert 179 147 91 (by decide) (by decide) (by decide +kernel)
+private theorem value180 : peak 180 4 = 149 := five_cert 180 149 90 (by decide) (by decide) (by decide +kernel)
+private theorem value181 : peak 181 4 = 149 := five_cert 181 149 93 (by decide) (by decide) (by decide +kernel)
+private theorem value182 : peak 182 4 = 150 := five_cert 182 150 92 (by decide) (by decide) (by decide +kernel)
+private theorem value183 : peak 183 4 = 151 := five_cert 183 151 93 (by decide) (by decide) (by decide +kernel)
+private theorem value184 : peak 184 4 = 152 := five_cert 184 152 92 (by decide) (by decide) (by decide +kernel)
+private theorem value185 : peak 185 4 = 153 := five_cert 185 153 93 (by decide) (by decide) (by decide +kernel)
+private theorem value186 : peak 186 4 = 154 := five_cert 186 154 93 (by decide) (by decide) (by decide +kernel)
+private theorem value187 : peak 187 4 = 154 := five_cert 187 154 94 (by decide) (by decide) (by decide +kernel)
+private theorem value188 : peak 188 4 = 155 := five_cert 188 155 96 (by decide) (by decide) (by decide +kernel)
+private theorem value189 : peak 189 4 = 156 := five_cert 189 156 96 (by decide) (by decide) (by decide +kernel)
+private theorem value190 : peak 190 4 = 157 := five_cert 190 157 96 (by decide) (by decide) (by decide +kernel)
+private theorem value191 : peak 191 4 = 157 := five_cert 191 157 97 (by decide) (by decide) (by decide +kernel)
+private theorem value192 : peak 192 4 = 160 := five_cert 192 160 96 (by decide) (by decide) (by decide +kernel)
+private theorem value193 : peak 193 4 = 160 := five_cert 193 160 97 (by decide) (by decide) (by decide +kernel)
+private theorem value194 : peak 194 4 = 160 := five_cert 194 160 98 (by decide) (by decide) (by decide +kernel)
+private theorem value195 : peak 195 4 = 161 := five_cert 195 161 99 (by decide) (by decide) (by decide +kernel)
+private theorem value196 : peak 196 4 = 162 := five_cert 196 162 100 (by decide) (by decide) (by decide +kernel)
+private theorem value197 : peak 197 4 = 162 := five_cert 197 162 101 (by decide) (by decide) (by decide +kernel)
+private theorem value198 : peak 198 4 = 163 := five_cert 198 163 102 (by decide) (by decide) (by decide +kernel)
+private theorem value199 : peak 199 4 = 164 := five_cert 199 164 100 (by decide) (by decide) (by decide +kernel)
+private theorem value200 : peak 200 4 = 166 := five_cert 200 166 100 (by decide) (by decide) (by decide +kernel)
+private theorem value201 : peak 201 4 = 166 := five_cert 201 166 101 (by decide) (by decide) (by decide +kernel)
+private theorem value202 : peak 202 4 = 167 := five_cert 202 167 102 (by decide) (by decide) (by decide +kernel)
+private theorem value203 : peak 203 4 = 167 := five_cert 203 167 103 (by decide) (by decide) (by decide +kernel)
+private theorem value204 : peak 204 4 = 169 := five_cert 204 169 102 (by decide) (by decide) (by decide +kernel)
+private theorem value205 : peak 205 4 = 169 := five_cert 205 169 105 (by decide) (by decide) (by decide +kernel)
+private theorem value206 : peak 206 4 = 170 := five_cert 206 170 104 (by decide) (by decide) (by decide +kernel)
+private theorem value207 : peak 207 4 = 171 := five_cert 207 171 105 (by decide) (by decide) (by decide +kernel)
+private theorem value208 : peak 208 4 = 172 := five_cert 208 172 104 (by decide) (by decide) (by decide +kernel)
+private theorem value209 : peak 209 4 = 173 := five_cert 209 173 105 (by decide) (by decide) (by decide +kernel)
+private theorem value210 : peak 210 4 = 174 := five_cert 210 174 105 (by decide) (by decide) (by decide +kernel)
+private theorem value211 : peak 211 4 = 174 := five_cert 211 174 106 (by decide) (by decide) (by decide +kernel)
+private theorem value212 : peak 212 4 = 175 := five_cert 212 175 108 (by decide) (by decide) (by decide +kernel)
+private theorem value213 : peak 213 4 = 176 := five_cert 213 176 108 (by decide) (by decide) (by decide +kernel)
+private theorem value214 : peak 214 4 = 177 := five_cert 214 177 108 (by decide) (by decide) (by decide +kernel)
+private theorem value215 : peak 215 4 = 177 := five_cert 215 177 109 (by decide) (by decide) (by decide +kernel)
+private theorem value216 : peak 216 4 = 180 := five_cert 216 180 108 (by decide) (by decide) (by decide +kernel)
+private theorem value217 : peak 217 4 = 180 := five_cert 217 180 109 (by decide) (by decide) (by decide +kernel)
+private theorem value218 : peak 218 4 = 180 := five_cert 218 180 110 (by decide) (by decide) (by decide +kernel)
+private theorem value219 : peak 219 4 = 181 := five_cert 219 181 111 (by decide) (by decide) (by decide +kernel)
+private theorem value220 : peak 220 4 = 182 := five_cert 220 182 112 (by decide) (by decide) (by decide +kernel)
+private theorem value221 : peak 221 4 = 182 := five_cert 221 182 113 (by decide) (by decide) (by decide +kernel)
+private theorem value222 : peak 222 4 = 183 := five_cert 222 183 114 (by decide) (by decide) (by decide +kernel)
+private theorem value223 : peak 223 4 = 184 := five_cert 223 184 112 (by decide) (by decide) (by decide +kernel)
+private theorem value224 : peak 224 4 = 186 := five_cert 224 186 112 (by decide) (by decide) (by decide +kernel)
+private theorem value225 : peak 225 4 = 186 := five_cert 225 186 113 (by decide) (by decide) (by decide +kernel)
+private theorem value226 : peak 226 4 = 187 := five_cert 226 187 114 (by decide) (by decide) (by decide +kernel)
+private theorem value227 : peak 227 4 = 187 := five_cert 227 187 115 (by decide) (by decide) (by decide +kernel)
+private theorem value228 : peak 228 4 = 189 := five_cert 228 189 114 (by decide) (by decide) (by decide +kernel)
+private theorem value229 : peak 229 4 = 189 := five_cert 229 189 117 (by decide) (by decide) (by decide +kernel)
+private theorem value230 : peak 230 4 = 190 := five_cert 230 190 116 (by decide) (by decide) (by decide +kernel)
+private theorem value231 : peak 231 4 = 191 := five_cert 231 191 117 (by decide) (by decide) (by decide +kernel)
+private theorem value232 : peak 232 4 = 192 := five_cert 232 192 116 (by decide) (by decide) (by decide +kernel)
+private theorem value233 : peak 233 4 = 193 := five_cert 233 193 117 (by decide) (by decide) (by decide +kernel)
+private theorem value234 : peak 234 4 = 194 := five_cert 234 194 117 (by decide) (by decide) (by decide +kernel)
+private theorem value235 : peak 235 4 = 194 := five_cert 235 194 118 (by decide) (by decide) (by decide +kernel)
+private theorem value236 : peak 236 4 = 195 := five_cert 236 195 120 (by decide) (by decide) (by decide +kernel)
+private theorem value237 : peak 237 4 = 196 := five_cert 237 196 120 (by decide) (by decide) (by decide +kernel)
+private theorem value238 : peak 238 4 = 197 := five_cert 238 197 120 (by decide) (by decide) (by decide +kernel)
+private theorem value239 : peak 239 4 = 197 := five_cert 239 197 121 (by decide) (by decide) (by decide +kernel)
+private theorem value240 : peak 240 4 = 200 := five_cert 240 200 120 (by decide) (by decide) (by decide +kernel)
+private theorem value241 : peak 241 4 = 200 := five_cert 241 200 121 (by decide) (by decide) (by decide +kernel)
+private theorem value242 : peak 242 4 = 200 := five_cert 242 200 122 (by decide) (by decide) (by decide +kernel)
+private theorem value243 : peak 243 4 = 201 := five_cert 243 201 123 (by decide) (by decide) (by decide +kernel)
+private theorem value244 : peak 244 4 = 202 := five_cert 244 202 124 (by decide) (by decide) (by decide +kernel)
+private theorem value245 : peak 245 4 = 202 := five_cert 245 202 125 (by decide) (by decide) (by decide +kernel)
+private theorem value246 : peak 246 4 = 203 := five_cert 246 203 126 (by decide) (by decide) (by decide +kernel)
+private theorem value247 : peak 247 4 = 204 := five_cert 247 204 124 (by decide) (by decide) (by decide +kernel)
+private theorem value248 : peak 248 4 = 206 := five_cert 248 206 124 (by decide) (by decide) (by decide +kernel)
+private theorem value249 : peak 249 4 = 206 := five_cert 249 206 125 (by decide) (by decide) (by decide +kernel)
+private theorem value250 : peak 250 4 = 207 := five_cert 250 207 126 (by decide) (by decide) (by decide +kernel)
+private theorem value251 : peak 251 4 = 207 := five_cert 251 207 127 (by decide) (by decide) (by decide +kernel)
+private theorem value252 : peak 252 4 = 209 := five_cert 252 209 126 (by decide) (by decide) (by decide +kernel)
+private theorem value253 : peak 253 4 = 209 := five_cert 253 209 129 (by decide) (by decide) (by decide +kernel)
+private theorem value254 : peak 254 4 = 210 := five_cert 254 210 128 (by decide) (by decide) (by decide +kernel)
+private theorem value255 : peak 255 4 = 211 := five_cert 255 211 129 (by decide) (by decide) (by decide +kernel)
+private theorem value256 : peak 256 4 = 212 := five_cert 256 212 128 (by decide) (by decide) (by decide +kernel)
+private theorem value257 : peak 257 4 = 213 := five_cert 257 213 129 (by decide) (by decide) (by decide +kernel)
+private theorem value258 : peak 258 4 = 214 := five_cert 258 214 129 (by decide) (by decide) (by decide +kernel)
+private theorem value259 : peak 259 4 = 214 := five_cert 259 214 130 (by decide) (by decide) (by decide +kernel)
+private theorem value260 : peak 260 4 = 215 := five_cert 260 215 132 (by decide) (by decide) (by decide +kernel)
+private theorem value261 : peak 261 4 = 216 := five_cert 261 216 132 (by decide) (by decide) (by decide +kernel)
+private theorem value262 : peak 262 4 = 217 := five_cert 262 217 132 (by decide) (by decide) (by decide +kernel)
+private theorem value263 : peak 263 4 = 217 := five_cert 263 217 133 (by decide) (by decide) (by decide +kernel)
+private theorem value264 : peak 264 4 = 220 := five_cert 264 220 132 (by decide) (by decide) (by decide +kernel)
+private theorem value265 : peak 265 4 = 220 := five_cert 265 220 133 (by decide) (by decide) (by decide +kernel)
+private theorem value266 : peak 266 4 = 220 := five_cert 266 220 134 (by decide) (by decide) (by decide +kernel)
+private theorem value267 : peak 267 4 = 221 := five_cert 267 221 135 (by decide) (by decide) (by decide +kernel)
+private theorem value268 : peak 268 4 = 222 := five_cert 268 222 136 (by decide) (by decide) (by decide +kernel)
+private theorem value269 : peak 269 4 = 222 := five_cert 269 222 137 (by decide) (by decide) (by decide +kernel)
+private theorem value270 : peak 270 4 = 223 := five_cert 270 223 138 (by decide) (by decide) (by decide +kernel)
+private theorem value271 : peak 271 4 = 224 := five_cert 271 224 136 (by decide) (by decide) (by decide +kernel)
+private theorem value272 : peak 272 4 = 226 := five_cert 272 226 136 (by decide) (by decide) (by decide +kernel)
+private theorem value273 : peak 273 4 = 226 := five_cert 273 226 137 (by decide) (by decide) (by decide +kernel)
+
+private theorem initial5 (L : ℕ) (ha : 5 ≤ L) (hb : L ≤ 14) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value29,value5]
+  · rw [value30,value6]
+  · rw [value31,value7]
+  · rw [value32,value8]
+  · rw [value33,value9]
+  · rw [value34,value10]
+  · rw [value35,value11]
+  · rw [value36,value12]
+  · rw [value37,value13]
+  · rw [value38,value14]
+private theorem initial15 (L : ℕ) (ha : 15 ≤ L) (hb : L ≤ 24) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value39,value15]
+  · rw [value40,value16]
+  · rw [value41,value17]
+  · rw [value42,value18]
+  · rw [value43,value19]
+  · rw [value44,value20]
+  · rw [value45,value21]
+  · rw [value46,value22]
+  · rw [value47,value23]
+  · rw [value48,value24]
+private theorem initial25 (L : ℕ) (ha : 25 ≤ L) (hb : L ≤ 34) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value49,value25]
+  · rw [value50,value26]
+  · rw [value51,value27]
+  · rw [value52,value28]
+  · rw [value53,value29]
+  · rw [value54,value30]
+  · rw [value55,value31]
+  · rw [value56,value32]
+  · rw [value57,value33]
+  · rw [value58,value34]
+private theorem initial35 (L : ℕ) (ha : 35 ≤ L) (hb : L ≤ 44) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value59,value35]
+  · rw [value60,value36]
+  · rw [value61,value37]
+  · rw [value62,value38]
+  · rw [value63,value39]
+  · rw [value64,value40]
+  · rw [value65,value41]
+  · rw [value66,value42]
+  · rw [value67,value43]
+  · rw [value68,value44]
+private theorem initial45 (L : ℕ) (ha : 45 ≤ L) (hb : L ≤ 54) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value69,value45]
+  · rw [value70,value46]
+  · rw [value71,value47]
+  · rw [value72,value48]
+  · rw [value73,value49]
+  · rw [value74,value50]
+  · rw [value75,value51]
+  · rw [value76,value52]
+  · rw [value77,value53]
+  · rw [value78,value54]
+private theorem initial55 (L : ℕ) (ha : 55 ≤ L) (hb : L ≤ 64) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value79,value55]
+  · rw [value80,value56]
+  · rw [value81,value57]
+  · rw [value82,value58]
+  · rw [value83,value59]
+  · rw [value84,value60]
+  · rw [value85,value61]
+  · rw [value86,value62]
+  · rw [value87,value63]
+  · rw [value88,value64]
+private theorem initial65 (L : ℕ) (ha : 65 ≤ L) (hb : L ≤ 74) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value89,value65]
+  · rw [value90,value66]
+  · rw [value91,value67]
+  · rw [value92,value68]
+  · rw [value93,value69]
+  · rw [value94,value70]
+  · rw [value95,value71]
+  · rw [value96,value72]
+  · rw [value97,value73]
+  · rw [value98,value74]
+private theorem initial75 (L : ℕ) (ha : 75 ≤ L) (hb : L ≤ 84) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value99,value75]
+  · rw [value100,value76]
+  · rw [value101,value77]
+  · rw [value102,value78]
+  · rw [value103,value79]
+  · rw [value104,value80]
+  · rw [value105,value81]
+  · rw [value106,value82]
+  · rw [value107,value83]
+  · rw [value108,value84]
+private theorem initial85 (L : ℕ) (ha : 85 ≤ L) (hb : L ≤ 94) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value109,value85]
+  · rw [value110,value86]
+  · rw [value111,value87]
+  · rw [value112,value88]
+  · rw [value113,value89]
+  · rw [value114,value90]
+  · rw [value115,value91]
+  · rw [value116,value92]
+  · rw [value117,value93]
+  · rw [value118,value94]
+private theorem initial95 (L : ℕ) (ha : 95 ≤ L) (hb : L ≤ 104) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value119,value95]
+  · rw [value120,value96]
+  · rw [value121,value97]
+  · rw [value122,value98]
+  · rw [value123,value99]
+  · rw [value124,value100]
+  · rw [value125,value101]
+  · rw [value126,value102]
+  · rw [value127,value103]
+  · rw [value128,value104]
+private theorem initial105 (L : ℕ) (ha : 105 ≤ L) (hb : L ≤ 114) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value129,value105]
+  · rw [value130,value106]
+  · rw [value131,value107]
+  · rw [value132,value108]
+  · rw [value133,value109]
+  · rw [value134,value110]
+  · rw [value135,value111]
+  · rw [value136,value112]
+  · rw [value137,value113]
+  · rw [value138,value114]
+private theorem initial115 (L : ℕ) (ha : 115 ≤ L) (hb : L ≤ 124) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value139,value115]
+  · rw [value140,value116]
+  · rw [value141,value117]
+  · rw [value142,value118]
+  · rw [value143,value119]
+  · rw [value144,value120]
+  · rw [value145,value121]
+  · rw [value146,value122]
+  · rw [value147,value123]
+  · rw [value148,value124]
+private theorem initial125 (L : ℕ) (ha : 125 ≤ L) (hb : L ≤ 134) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value149,value125]
+  · rw [value150,value126]
+  · rw [value151,value127]
+  · rw [value152,value128]
+  · rw [value153,value129]
+  · rw [value154,value130]
+  · rw [value155,value131]
+  · rw [value156,value132]
+  · rw [value157,value133]
+  · rw [value158,value134]
+private theorem initial135 (L : ℕ) (ha : 135 ≤ L) (hb : L ≤ 144) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value159,value135]
+  · rw [value160,value136]
+  · rw [value161,value137]
+  · rw [value162,value138]
+  · rw [value163,value139]
+  · rw [value164,value140]
+  · rw [value165,value141]
+  · rw [value166,value142]
+  · rw [value167,value143]
+  · rw [value168,value144]
+private theorem initial145 (L : ℕ) (ha : 145 ≤ L) (hb : L ≤ 154) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value169,value145]
+  · rw [value170,value146]
+  · rw [value171,value147]
+  · rw [value172,value148]
+  · rw [value173,value149]
+  · rw [value174,value150]
+  · rw [value175,value151]
+  · rw [value176,value152]
+  · rw [value177,value153]
+  · rw [value178,value154]
+private theorem initial155 (L : ℕ) (ha : 155 ≤ L) (hb : L ≤ 164) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value179,value155]
+  · rw [value180,value156]
+  · rw [value181,value157]
+  · rw [value182,value158]
+  · rw [value183,value159]
+  · rw [value184,value160]
+  · rw [value185,value161]
+  · rw [value186,value162]
+  · rw [value187,value163]
+  · rw [value188,value164]
+private theorem initial165 (L : ℕ) (ha : 165 ≤ L) (hb : L ≤ 174) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value189,value165]
+  · rw [value190,value166]
+  · rw [value191,value167]
+  · rw [value192,value168]
+  · rw [value193,value169]
+  · rw [value194,value170]
+  · rw [value195,value171]
+  · rw [value196,value172]
+  · rw [value197,value173]
+  · rw [value198,value174]
+private theorem initial175 (L : ℕ) (ha : 175 ≤ L) (hb : L ≤ 184) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value199,value175]
+  · rw [value200,value176]
+  · rw [value201,value177]
+  · rw [value202,value178]
+  · rw [value203,value179]
+  · rw [value204,value180]
+  · rw [value205,value181]
+  · rw [value206,value182]
+  · rw [value207,value183]
+  · rw [value208,value184]
+private theorem initial185 (L : ℕ) (ha : 185 ≤ L) (hb : L ≤ 194) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value209,value185]
+  · rw [value210,value186]
+  · rw [value211,value187]
+  · rw [value212,value188]
+  · rw [value213,value189]
+  · rw [value214,value190]
+  · rw [value215,value191]
+  · rw [value216,value192]
+  · rw [value217,value193]
+  · rw [value218,value194]
+private theorem initial195 (L : ℕ) (ha : 195 ≤ L) (hb : L ≤ 204) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value219,value195]
+  · rw [value220,value196]
+  · rw [value221,value197]
+  · rw [value222,value198]
+  · rw [value223,value199]
+  · rw [value224,value200]
+  · rw [value225,value201]
+  · rw [value226,value202]
+  · rw [value227,value203]
+  · rw [value228,value204]
+private theorem initial205 (L : ℕ) (ha : 205 ≤ L) (hb : L ≤ 214) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value229,value205]
+  · rw [value230,value206]
+  · rw [value231,value207]
+  · rw [value232,value208]
+  · rw [value233,value209]
+  · rw [value234,value210]
+  · rw [value235,value211]
+  · rw [value236,value212]
+  · rw [value237,value213]
+  · rw [value238,value214]
+private theorem initial215 (L : ℕ) (ha : 215 ≤ L) (hb : L ≤ 224) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value239,value215]
+  · rw [value240,value216]
+  · rw [value241,value217]
+  · rw [value242,value218]
+  · rw [value243,value219]
+  · rw [value244,value220]
+  · rw [value245,value221]
+  · rw [value246,value222]
+  · rw [value247,value223]
+  · rw [value248,value224]
+private theorem initial225 (L : ℕ) (ha : 225 ≤ L) (hb : L ≤ 234) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value249,value225]
+  · rw [value250,value226]
+  · rw [value251,value227]
+  · rw [value252,value228]
+  · rw [value253,value229]
+  · rw [value254,value230]
+  · rw [value255,value231]
+  · rw [value256,value232]
+  · rw [value257,value233]
+  · rw [value258,value234]
+private theorem initial235 (L : ℕ) (ha : 235 ≤ L) (hb : L ≤ 244) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value259,value235]
+  · rw [value260,value236]
+  · rw [value261,value237]
+  · rw [value262,value238]
+  · rw [value263,value239]
+  · rw [value264,value240]
+  · rw [value265,value241]
+  · rw [value266,value242]
+  · rw [value267,value243]
+  · rw [value268,value244]
+private theorem initial245 (L : ℕ) (ha : 245 ≤ L) (hb : L ≤ 249) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  interval_cases L
+  · rw [value269,value245]
+  · rw [value270,value246]
+  · rw [value271,value247]
+  · rw [value272,value248]
+  · rw [value273,value249]
+/-- The eventual five-term period is already valid for every length n ≥ 6.
+The preceding length n = 5 is an exception. -/
+theorem five_term_period_sharp {L : ℕ} (hL : 5 ≤ L) :
+    peak (L+24) 4 = peak L 4 + 20 := by
+  by_cases h : 250 ≤ L
+  · exact five_term_period h
+  by_cases h5 : L ≤ 14
+  · exact initial5 L (by omega) h5
+  by_cases h15 : L ≤ 24
+  · exact initial15 L (by omega) h15
+  by_cases h25 : L ≤ 34
+  · exact initial25 L (by omega) h25
+  by_cases h35 : L ≤ 44
+  · exact initial35 L (by omega) h35
+  by_cases h45 : L ≤ 54
+  · exact initial45 L (by omega) h45
+  by_cases h55 : L ≤ 64
+  · exact initial55 L (by omega) h55
+  by_cases h65 : L ≤ 74
+  · exact initial65 L (by omega) h65
+  by_cases h75 : L ≤ 84
+  · exact initial75 L (by omega) h75
+  by_cases h85 : L ≤ 94
+  · exact initial85 L (by omega) h85
+  by_cases h95 : L ≤ 104
+  · exact initial95 L (by omega) h95
+  by_cases h105 : L ≤ 114
+  · exact initial105 L (by omega) h105
+  by_cases h115 : L ≤ 124
+  · exact initial115 L (by omega) h115
+  by_cases h125 : L ≤ 134
+  · exact initial125 L (by omega) h125
+  by_cases h135 : L ≤ 144
+  · exact initial135 L (by omega) h135
+  by_cases h145 : L ≤ 154
+  · exact initial145 L (by omega) h145
+  by_cases h155 : L ≤ 164
+  · exact initial155 L (by omega) h155
+  by_cases h165 : L ≤ 174
+  · exact initial165 L (by omega) h165
+  by_cases h175 : L ≤ 184
+  · exact initial175 L (by omega) h175
+  by_cases h185 : L ≤ 194
+  · exact initial185 L (by omega) h185
+  by_cases h195 : L ≤ 204
+  · exact initial195 L (by omega) h195
+  by_cases h205 : L ≤ 214
+  · exact initial205 L (by omega) h205
+  by_cases h215 : L ≤ 224
+  · exact initial215 L (by omega) h215
+  by_cases h225 : L ≤ 234
+  · exact initial225 L (by omega) h225
+  by_cases h235 : L ≤ 244
+  · exact initial235 L (by omega) h235
+  by_cases h245 : L ≤ 249
+  · exact initial245 L (by omega) h245
+  omega
+
+theorem five_term_last_exception : peak (4+24) 4 ≠ peak 4 4 + 20 := by
+  rw [value28,value4]
+  decide
+
 end APDegrees
+
+#print axioms APDegrees.five_term_period_sharp
+#print axioms APDegrees.five_term_last_exception
