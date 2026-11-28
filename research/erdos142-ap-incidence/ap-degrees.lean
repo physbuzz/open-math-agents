@@ -1145,7 +1145,261 @@ theorem five_term_last_exception : peak (4+24) 4 ≠ peak 4 4 + 20 := by
   rw [value28,value4]
   decide
 
-end APDegrees
 
+theorem five_period_iter (L q : ℕ) (hL : 5 ≤ L) :
+    peak (L+24*q) 4 = peak L 4 + 20*q := by
+  induction q with
+  | zero => simp
+  | succ q ih =>
+    rw [Nat.mul_succ,Nat.mul_succ,←Nat.add_assoc,
+        five_term_period_sharp (by omega : 5 ≤ L+24*q),ih]
+    omega
+
+private theorem exclude_residue {r C D : ℕ} (hr : 0 < r) (hr' : r < 24)
+    (h : ∀ L ≥ 5, peak (L+r) 4+D = peak L 4+C) : False := by
+  interval_cases r
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 7 (by decide)
+    change peak 6 4+D = peak 5 4+C at h₁
+    change peak 8 4+D = peak 7 4+C at h₂
+    rw [value6,value5] at h₁
+    rw [value8,value7] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 7 4+D = peak 5 4+C at h₁
+    change peak 8 4+D = peak 6 4+C at h₂
+    rw [value7,value5] at h₁
+    rw [value8,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 8 4+D = peak 5 4+C at h₁
+    change peak 9 4+D = peak 6 4+C at h₂
+    rw [value8,value5] at h₁
+    rw [value9,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 7 (by decide)
+    change peak 9 4+D = peak 5 4+C at h₁
+    change peak 11 4+D = peak 7 4+C at h₂
+    rw [value9,value5] at h₁
+    rw [value11,value7] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 10 4+D = peak 5 4+C at h₁
+    change peak 11 4+D = peak 6 4+C at h₂
+    rw [value10,value5] at h₁
+    rw [value11,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 11 4+D = peak 5 4+C at h₁
+    change peak 12 4+D = peak 6 4+C at h₂
+    rw [value11,value5] at h₁
+    rw [value12,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 12 4+D = peak 5 4+C at h₁
+    change peak 13 4+D = peak 6 4+C at h₂
+    rw [value12,value5] at h₁
+    rw [value13,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 8 (by decide)
+    change peak 13 4+D = peak 5 4+C at h₁
+    change peak 16 4+D = peak 8 4+C at h₂
+    rw [value13,value5] at h₁
+    rw [value16,value8] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 8 (by decide)
+    change peak 14 4+D = peak 5 4+C at h₁
+    change peak 17 4+D = peak 8 4+C at h₂
+    rw [value14,value5] at h₁
+    rw [value17,value8] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 8 (by decide)
+    change peak 15 4+D = peak 5 4+C at h₁
+    change peak 18 4+D = peak 8 4+C at h₂
+    rw [value15,value5] at h₁
+    rw [value18,value8] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 8 (by decide)
+    change peak 16 4+D = peak 5 4+C at h₁
+    change peak 19 4+D = peak 8 4+C at h₂
+    rw [value16,value5] at h₁
+    rw [value19,value8] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 7 (by decide)
+    change peak 17 4+D = peak 5 4+C at h₁
+    change peak 19 4+D = peak 7 4+C at h₂
+    rw [value17,value5] at h₁
+    rw [value19,value7] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 18 4+D = peak 5 4+C at h₁
+    change peak 19 4+D = peak 6 4+C at h₂
+    rw [value18,value5] at h₁
+    rw [value19,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 8 (by decide)
+    change peak 19 4+D = peak 5 4+C at h₁
+    change peak 22 4+D = peak 8 4+C at h₂
+    rw [value19,value5] at h₁
+    rw [value22,value8] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 8 (by decide)
+    change peak 20 4+D = peak 5 4+C at h₁
+    change peak 23 4+D = peak 8 4+C at h₂
+    rw [value20,value5] at h₁
+    rw [value23,value8] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 7 (by decide)
+    change peak 21 4+D = peak 5 4+C at h₁
+    change peak 23 4+D = peak 7 4+C at h₂
+    rw [value21,value5] at h₁
+    rw [value23,value7] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 22 4+D = peak 5 4+C at h₁
+    change peak 23 4+D = peak 6 4+C at h₂
+    rw [value22,value5] at h₁
+    rw [value23,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 23 4+D = peak 5 4+C at h₁
+    change peak 24 4+D = peak 6 4+C at h₂
+    rw [value23,value5] at h₁
+    rw [value24,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 24 4+D = peak 5 4+C at h₁
+    change peak 25 4+D = peak 6 4+C at h₂
+    rw [value24,value5] at h₁
+    rw [value25,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 25 4+D = peak 5 4+C at h₁
+    change peak 26 4+D = peak 6 4+C at h₂
+    rw [value25,value5] at h₁
+    rw [value26,value6] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 8 (by decide)
+    change peak 26 4+D = peak 5 4+C at h₁
+    change peak 29 4+D = peak 8 4+C at h₂
+    rw [value26,value5] at h₁
+    rw [value29,value8] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 7 (by decide)
+    change peak 27 4+D = peak 5 4+C at h₁
+    change peak 29 4+D = peak 7 4+C at h₂
+    rw [value27,value5] at h₁
+    rw [value29,value7] at h₂
+    omega
+  · have h₁ := h 5 (by decide)
+    have h₂ := h 6 (by decide)
+    change peak 28 4+D = peak 5 4+C at h₁
+    change peak 29 4+D = peak 6 4+C at h₂
+    rw [value28,value5] at h₁
+    rw [value29,value6] at h₂
+    omega
+
+/-- Every eventual additive period for five-term progressions is an integer
+multiple of the period 24, with the corresponding multiple of the jump 20. -/
+theorem five_all_periods {T C N : ℕ} (h : ∀ L ≥ N, peak (L+T) 4 = peak L 4+C) :
+    ∃ q : ℕ, T=24*q ∧ C=20*q := by
+  have early (L : ℕ) (hl : 5 ≤ L) : peak (L+T) 4 = peak L 4+C := by
+    have hh := h (L+24*N) (by omega)
+    rw [show L+24*N+T = (L+T)+24*N by omega,
+        five_period_iter (L+T) N (by omega),five_period_iter L N hl] at hh
+    omega
+  let r := T%24
+  let q := T/24
+  have he : r+24*q=T := Nat.mod_add_div T 24
+  have fixed (L : ℕ) (hl : 5 ≤ L) :
+      peak (L+r) 4+20*q = peak L 4+C := by
+    rw [←five_period_iter (L+r) q (by omega),show L+r+24*q=L+T by omega]
+    exact early L hl
+  have hz : r=0 := by
+    by_contra! hn
+    exact exclude_residue (by omega) (Nat.mod_lt T (by decide)) fixed
+  have hv := fixed 5 (by decide)
+  rw [hz,Nat.add_zero] at hv
+  exact ⟨q,by omega,by omega⟩
+
+/-- For every even progression length at least four, peak-incidence
+multiplicity grows at least linearly with the interval length. The displayed
+threshold is linear in m for fixed K and common period P. -/
+theorem even_peak_multiplicity {L K P m : ℕ} (hK : 2 ≤ K) (hodd : K%2 = 1)
+    (hP : 0 < P) (hdiv : ∀ d, 0<d → d≤K → d∣P)
+    (hL : (K+1)*(2*((m+1)*P)+1) ≤ L/2) :
+    m+1 ≤ ((range (L+1)).filter (fun x => degree L K x = peak L K)).card := by
+  let W := (m+1)*P
+  have hPW : P ≤ W := by dsimp [W]; rw [Nat.succ_mul]; omega
+  have hL' : (K+1)*(2*P+1) ≤ L/2 :=
+    (Nat.mul_le_mul_left (K+1) (show 2*P+1 ≤ 2*W+1 by omega)).trans hL
+  have hW : W ≤ L/2 := by
+    change (K+1)*(2*W+1) ≤ L/2 at hL
+    rw [Nat.succ_mul] at hL
+    omega
+  have hne : (range P).Nonempty := ⟨0,mem_range.mpr hP⟩
+  obtain ⟨r,hr,hmax⟩ := exists_mem_eq_sup _ hne (fun r => half L K (L/2-r))
+  have hrP := mem_range.mp hr
+  have hp : peak L K = half L K (L/2-r) := (peak_eq_center hK hP hdiv hL').trans hmax
+  let loc := fun i => L/2-(r+i*P)
+  have hpos (i : ℕ) (hi : i < m+1) : r+i*P < W := by
+    have hh := Nat.mul_le_mul_right P (show i ≤ m by omega)
+    dsimp [W]; rw [Nat.succ_mul]; omega
+  have eqdeg (i : ℕ) (hi : i < m+1) : degree L K (loc i) = peak L K := by
+    have hbound := hpos i hi
+    have c := centered_bounds hL hbound
+    have c0 := centered_bounds hL (show r<W by omega)
+    have hab : loc i ≤ L/2-r := by dsimp [loc]; omega
+    have diff : (L/2-r)-loc i = i*P := by dsimp [loc]; omega
+    rw [degree_half L K (loc i) hK (by dsimp [loc]; omega),hp]
+    unfold half
+    rw [if_neg (by omega : ¬K%2=0),if_neg (by omega : ¬K%2=0)]
+    apply congrArg (·+0)
+    apply sum_congr rfl
+    intro j hj
+    have hh := mem_range.mp hj
+    have hjt : j<K-j := by omega
+    rw [pair_central hjt c.1 c.2,pair_central hjt c0.1 c0.2]
+    apply relaxed_same hab (by omega)
+    rw [diff]
+    exact dvd_mul_of_dvd_right (hdiv _ (by omega) (by omega)) _
+  have inj : Set.InjOn loc (range (m+1) : Finset ℕ) := by
+    intro i hi j hj eq
+    have hi' := hpos i (mem_range.mp hi)
+    have hj' := hpos j (mem_range.mp hj)
+    change L/2-(r+i*P) = L/2-(r+j*P) at eq
+    apply Nat.eq_of_mul_eq_mul_right hP
+    omega
+  have sub : (range (m+1)).image loc ⊆ (range (L+1)).filter (fun x => degree L K x = peak L K) := by
+    intro x hx
+    obtain ⟨i,hi,rfl⟩ := mem_image.mp hx
+    exact mem_filter.mpr ⟨mem_range.mpr (by dsimp [loc];omega),eqdeg _ (mem_range.mp hi)⟩
+  have hc := card_le_card sub
+  simpa [card_image_of_injOn inj] using hc
+
+end APDegrees
 #print axioms APDegrees.five_term_period_sharp
 #print axioms APDegrees.five_term_last_exception
+#print axioms APDegrees.five_all_periods
+#print axioms APDegrees.even_peak_multiplicity

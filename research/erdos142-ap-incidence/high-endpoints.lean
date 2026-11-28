@@ -168,4 +168,15 @@ theorem exact_15_190 (base : Set.IsAPOfLengthFree.maxCard 15 189 ≤ 171) :
   have lower := lower_15_190
   omega
 
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem lower_21_386 : 363 ≤ Set.IsAPOfLengthFree.maxCard 21 386 :=
+  certify 386 20 315215899264305110398992063318579229019097825484025140550735752250656422755153171397682214221290303035935786318954494 363 (by decide) (by decide +kernel) (by decide +kernel)
+
+theorem exact_21_386 (base : Set.IsAPOfLengthFree.maxCard 21 385 ≤ 362) :
+    Set.IsAPOfLengthFree.maxCard 21 386 = 363 := by
+  have upper := cut_suffix 21 385 386
+  have lower := lower_21_386
+  omega
+
 end Erdos142Frontier
