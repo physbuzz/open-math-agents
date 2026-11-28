@@ -379,7 +379,7 @@ theorem boundary_exponential {p : ℕ} (hp : p.Prime) (hp7 : 7 ≤ p)
 /-- In an arbitrary residue column, a proper run can use only two other
 holes to intercept the progressions from its adjacent missing point. -/
 theorem boundary_two_offsets {p : ℕ} (hp : p.Prime) {H : Finset ℕ}
-    (hf : hits p H) (hc : H.card ≤ p) {a q : ℕ} (hq : 0 < q)
+    (hf : hits p H) (hc : H.card ≤ p) {a q : ℕ} (_hq : 0 < q)
     (hfit : a+q*p ≤ (p-1)*p) (hmiss : a ∉ H)
     (hrun : ∀ i, 0 < i → i ≤ q → a+i*p ∈ H) :
     ∃ E : Finset ℕ, E.card ≤ 2 ∧ (∀ e ∈ E, 0 < e ∧ e ≤ q*p) ∧
@@ -549,7 +549,7 @@ theorem two_column_runs {p : ℕ} (hp : 1 < p) {H : Finset ℕ} (hf : hits p H)
       have u:=upper i
       by_cases eq : G i=i+1
       · exact mem_union_left _ (mem_filter.mpr ⟨hi,eq⟩)
-      · exact mem_union_right _ (mem_filter.mpr ⟨hi,by change G i=i+2;omega⟩)
+      · exact mem_union_right _ (mem_filter.mpr ⟨hi,by omega⟩)
     · intro h
       rcases mem_union.mp h with h|h <;> exact (mem_filter.mp h).1
   · apply disjoint_left.mpr
@@ -558,24 +558,431 @@ theorem two_column_runs {p : ℕ} (hp : 1 < p) {H : Finset ℕ} (hf : hits p H)
     have h2 : G i=i+2 := (mem_filter.mp hb).2
     omega
 
+
+/-- Differences of function values are divisible by differences of arguments. -/
+def preserves (N : ℕ) (f : ℕ → ℤ) : Prop :=
+  ∀ i j, i  ≤  j → j  ≤  N → ((j:ℤ)-i)  ∣  f j-f i
+
+lemma consecutive_zero {m z : ℤ} (h : m ∣ z) (h' : m-1 ∣ z) (bound : |z| < m*(m-1)) : z=0 :=
+  Int.eq_zero_of_abs_lt_dvd ((show IsCoprime m (m-1) from ⟨1,-1,by ring⟩).mul_dvd h h') bound
+
+/-- Every bounded monotone function on at least half this length that preserves
+all congruences is affine. The constants suffice at the first prime after 53. -/
+theorem affine_long {p N : ℕ} (hp : 59 ≤ p) (hN : p ≤ 2*N+3) (f : ℕ → ℤ)
+    (f0 : f 0=0) (bounded : ∀ i ≤ N, 0 ≤ f i ∧ f i < (p:ℤ))
+    (mono : ∀ i j, i ≤ j → j ≤ N → f i ≤ f j) (divs : preserves N f) :
+    ∃ b : ℤ, 0 ≤ b ∧ b ≤ 4 ∧ ∀ i ≤ N, f i=b*i := by
+  obtain ⟨a,ha,maximal⟩:=exists_max_image (range (N+1)) (fun i => f i-4*(i:ℤ))
+    (show (range (N+1)).Nonempty from ⟨0,mem_range.mpr (by omega)⟩)
+  have an:=mem_range.mp ha
+  have first:=maximal 0 (mem_range.mpr (by omega))
+  simp only [Nat.cast_zero,mul_zero,sub_zero,f0] at first
+  have fa:=bounded a (by omega)
+  have az : 4*(a:ℤ)  <  p := by omega
+  have aN : a+14 ≤ N := by omega
+  let b:=f (a+1)-f a
+  have endpt (j : ℕ) (hj : j ≤ N) : f j-4*(j:ℤ)  ≤  f a-4*(a:ℤ) :=
+    maximal _ (mem_range.mpr (by omega))
+  have b0 : 0 ≤ b := sub_nonneg.mpr (mono a (a+1) (by omega) (by omega))
+  have b4 : b ≤ 4 := by have := endpt (a+1) (by omega);dsimp [b];push_cast at *;omega
+  let g:ℕ → ℤ := fun i => f i-(f a+b*((i:ℤ)-a))
+  have gdiv : preserves N g := by
+    intro i j hij hj
+    obtain ⟨v,hv⟩:=divs i j hij hj
+    refine ⟨v-b,?_⟩
+    dsimp [g];linear_combination hv
+  have ga : g a=0 := by simp [g]
+  have ga1 : g (a+1)=0 := by simp [g,b]
+  have tail (i : ℕ) (hlo : a+6 ≤ i) (hi : i ≤ N) : g i=0 := by
+    let j:ℤ := (i:ℤ)-a
+    have j6 : 6 ≤ j := by dsimp [j];omega
+    have d:=gdiv a i (by omega) hi
+    have e:=gdiv (a+1) i (by omega) hi
+    rw [ga,sub_zero] at d
+    rw [ga1,sub_zero,Nat.cast_add,Nat.cast_one] at e
+    apply consecutive_zero (m:=j) d
+    · simpa only [j,sub_add_eq_sub_sub] using e
+    · have hmono:=mono a i (by omega) hi
+      have top:=endpt i hi
+      have lo : 0 ≤ b*j := mul_nonneg b0 (by omega)
+      have up : b*j ≤ 4*j := mul_le_mul_of_nonneg_right b4 (by omega)
+      have size : 4*j  <  j*(j-1) := by nlinarith [mul_pos (show 0 < j by omega) (show 0 < j-5 by omega)]
+      change |f i-(f a+b*j)| < _
+      apply abs_lt.mpr
+      dsimp [j] at *
+      constructor <;> linarith
+  have allzero (i : ℕ) (hi : i ≤ N) : g i=0 := by
+    induction h : N-i using Nat.strong_induction_on generalizing i with
+    | h n ih =>
+      by_cases late : a+6 ≤ i
+      · exact tail i late hi
+      have next : g (i+1)=0 := ih (N-(i+1)) (by omega) _ (by omega) rfl
+      let m:ℤ := (N:ℤ)-i
+      have m9 : 9 ≤ m := by dsimp [m];omega
+      have pe : (p:ℤ)  ≤  4*m+25 := by dsimp [m];omega
+      have big : (p:ℤ)+3  <  m*(m-1) := by
+        nlinarith [mul_nonneg (show 0 ≤ m-9 by omega) (show 0 ≤ m+4 by omega)]
+      have dn:=gdiv i N hi le_rfl
+      have dp:=gdiv i (N-1) (by omega) (by omega)
+      rw [tail N (by omega) le_rfl,zero_sub] at dn
+      rw [tail (N-1) (by omega) (by omega),zero_sub,Nat.cast_sub (by omega : 1 ≤ N),Nat.cast_one] at dp
+      have zero : -(g i)=0 := by
+        apply consecutive_zero (m:=m) dn
+        · simpa only [m,show (N:ℤ)-1-i=N-i-1 by ring] using dp
+        · have fi:=bounded i hi
+          have fj:=bounded (i+1) (by omega)
+          have diff : g (i+1)-g i=f (i+1)-f i-b := by dsimp [g];ring
+          rw [next] at diff
+          rw [abs_neg];apply abs_lt.mpr
+          constructor <;> linarith
+      omega
+  have base:=allzero 0 (by omega)
+  simp only [g,f0,Nat.cast_zero] at base
+  refine ⟨b,b0,b4,fun i hi => ?_⟩
+  have eq:=allzero i hi
+  dsimp [g] at eq
+  linear_combination eq-base
+
+/-- Coordinate of the chosen hole in each row to the left of a pivot. -/
+structure Rows (p s : ℕ) (H : Finset ℕ) where
+  pos : ℕ → ℕ
+  lo : ∀ i < s, i*p ≤ pos i
+  hi : ∀ i < s, pos i < (i+1)*p
+  mem : ∀ i < s, pos i ∈ H
+  only : ∀ i < s, ∀ x ∈ H, i*p ≤ x → x < (i+1)*p → x=pos i
+
+lemma rows_exist {p s : ℕ} {H : Finset ℕ} (hp : 1 < p) (hs : s < p)
+    (hf : hits p H) (hc : H.card ≤ p) (pivot : s*p ∈ H) : Nonempty (Rows p s H) := by
+  have existsHole (i : ℕ) (hi : i < s) : ∃ x ∈ H, i*p ≤ x ∧ x < (i+1)*p := by
+    have lim:=Nat.mul_le_mul_right p (show i+1 ≤ p-1 by omega)
+    rw [Nat.succ_mul] at lim
+    obtain ⟨j,hj,hm⟩:=hf (i*p) 1 (by omega) (by simpa using (show i*p+(p-1)≤(p-1)*p by omega))
+    exact ⟨_,hm,by simp,by simp [Nat.succ_mul];omega⟩
+  classical
+  let x:=fun i => if hi : i < s then (existsHole i hi).choose else 0
+  have prop i (hi : i < s) : x i ∈ H ∧ i*p ≤ x i ∧ x i < (i+1)*p := by
+    simpa [x,hi] using (existsHole i hi).choose_spec
+  refine ⟨⟨x,fun i hi => (prop i hi).2.1,fun i hi => (prop i hi).2.2,
+    fun i hi => (prop i hi).1,?_⟩⟩
+  intro i hi y hy hyl hyu
+  exact same_block hp hf hc hi hs pivot hy (prop i hi).1 hyl hyu (prop i hi).2.1 (prop i hi).2.2
+
+lemma Rows.locate {p s : ℕ} {H : Finset ℕ} (X : Rows p s H) (hp : 0 < p)
+    {x : ℕ} (hx : x ∈ H) (bound : x < s*p) : x=X.pos (x/p) := by
+  have row : x/p < s := (Nat.div_lt_iff_lt_mul hp).mpr bound
+  exact X.only _ row _ hx (Nat.div_mul_le_self ..) ((Nat.div_lt_iff_lt_mul hp).mp (by omega : x/p < x/p+1))
+
+lemma Rows.gap {p s : ℕ} {H : Finset ℕ} (X : Rows p s H) (hp : 1 < p)
+    (hs : s < p) (hf : hits p H) {i : ℕ} (hi : i+1 < s) : X.pos (i+1) ≤ X.pos i+p := by
+  have lo:=X.lo i (by omega)
+  have hu:=X.hi i (by omega)
+  have bound:=Nat.mul_le_mul_right p (show i+2 ≤ p-1 by omega)
+  have eq : (i+2)*p=i*p+p+p := by ring
+  rw [eq] at bound
+  rw [Nat.succ_mul] at hu
+  obtain ⟨j,hj,hm⟩:=hf (X.pos i+1) 1 (by omega) (by omega)
+  simp only [Nat.mul_one] at hm
+  by_cases h : X.pos i+1+j < (i+1)*p
+  · have := X.only i (by omega) _ hm (by omega) h;omega
+  · have := X.only (i+1) hi _ hm (by omega) (by rw [show (i+1+1)*p=i*p+p+p by ring];omega)
+    omega
+
+/-- The d chosen holes in any d consecutive rows give a permutation mod d. -/
+lemma Rows.window {p s : ℕ} {H : Finset ℕ} (X : Rows p s H) (hp : 1 < p)
+    (hs : s < p) (hf : hits p H) {i d : ℕ} (hd : 0 < d) (fit : i+d ≤ s) :
+    Function.Bijective (fun j : Fin d => (⟨X.pos (i+j)%d,Nat.mod_lt _ hd⟩ : Fin d)) := by
+  apply Finite.surjective_iff_bijective.mp
+  intro r
+  let : NeZero d := ⟨by omega⟩
+  let z : ZMod d := (r.val:ZMod d)-(i*p:ℕ)
+  have zr:=ZMod.val_lt z
+  let start:=i*p+z.val
+  have hprod := Nat.mul_le_mul_right p fit
+  have hg := Nat.mul_le_mul_right p (show s ≤ p-1 by omega)
+  have aeq : (i+d)*p=i*p+d*p := by ring
+  have ee : (p-1)*d+d=d*p := by
+    rw [←Nat.succ_mul,show (p-1).succ=p by omega,Nat.mul_comm]
+  have bound : start+(p-1)*d < (i+d)*p := by dsimp [start];omega
+  obtain ⟨k,hk,hm⟩:=hf start d hd (by omega)
+  let x:=start+k*d
+  have hx : x ∈ H := hm
+  have mx := Nat.mul_le_mul_right d (show k ≤ p-1 by omega)
+  have xl : i*p ≤ x := by dsimp [x,start];omega
+  have xu : x < (i+d)*p := by dsimp [x];omega
+  have u : x/p < i+d := (Nat.div_lt_iff_lt_mul (by omega)).mpr xu
+  have l : i ≤ x/p := (Nat.le_div_iff_mul_le (by omega)).mpr xl
+  refine ⟨⟨x/p-i,by omega⟩,Fin.ext ?_⟩
+  change X.pos (i+(x/p-i))%d=r.val
+  rw [show i+(x/p-i)=x/p by omega,←X.locate (by omega) hx (by omega)]
+  have eq : (x:ZMod d)=r.val := by
+    dsimp [x,start];push_cast
+    rw [ZMod.natCast_zmod_val];simp [z]
+  simpa [ZMod.val_natCast,Nat.mod_eq_of_lt r.isLt] using congrArg ZMod.val eq
+
+lemma Rows.congruent {p s : ℕ} {H : Finset ℕ} (X : Rows p s H) (hp : 1 < p)
+    (hs : s < p) (hf : hits p H) {i d : ℕ} (hd : 0 < d) (fit : i+d < s) :
+    X.pos (i+d)%d=X.pos i%d := by
+  obtain ⟨j,ej⟩ := (X.window hp hs hf hd (show (i+1)+d ≤ s by omega)).2
+    (⟨X.pos i%d,Nat.mod_lt _ hd⟩ : Fin d)
+  have eq := congrArg Fin.val ej
+  change X.pos (i+1+j.val)%d=X.pos i%d at eq
+  have jj:=j.isLt
+  by_cases top : j.val+1=d
+  · simpa only [show i+1+j.val=i+d by omega] using eq
+  have first:= (X.window hp hs hf hd (show i+d ≤ s by omega)).1
+  let a:Fin d:=⟨j.val+1,by omega⟩
+  let b:Fin d:=⟨0,hd⟩
+  have e : a=b := first (Fin.ext (show X.pos (i+(j.val+1))%d=X.pos (i+0)%d by
+    simpa only [Nat.add_zero,show i+(j.val+1)=i+1+j.val by omega] using eq))
+  have := congrArg Fin.val e
+  change j.val+1=0 at this
+  omega
+
+lemma Rows.linear {p s : ℕ} {H : Finset ℕ} (X : Rows p s H) (hp : 59 ≤ p)
+    (hs : s < p) (long : p ≤ 2*s+1) (hf : hits p H) :
+    ∃ d, p-4 ≤ d ∧ d ≤ p ∧ ∀ i < s, X.pos i = X.pos 0+i*d := by
+  let f := fun i : ℕ => (X.pos 0 : ℤ) - ((X.pos i:ℤ)-(i:ℤ)*p)
+  have mono {i j : ℕ} (le : i ≤ j) (hj : j < s) : f i ≤ f j := by
+    induction j,le using Nat.le_induction with
+    | base => rfl
+    | succ j le ih =>
+      have step:=X.gap (by omega) hs hf hj
+      apply (ih (by omega)).trans
+      dsimp [f]
+      linarith only [show (X.pos (j+1):ℤ) ≤ X.pos j+p by exact_mod_cast step]
+  have zero : f 0=0 := by simp [f]
+  have bound (i : ℕ) (hi : i ≤ s-1) : 0 ≤ f i ∧ f i < (p:ℤ) := by
+    have a:=mono (show 0 ≤ i by omega) (by omega)
+    rw [zero] at a
+    have l := X.lo i (by omega)
+    have u := X.hi 0 (by omega)
+    simp only [zero_add,one_mul] at u
+    refine ⟨a,?_⟩
+    dsimp [f];linarith only [show (i:ℤ)*p ≤ X.pos i by exact_mod_cast l,show (X.pos 0:ℤ)<p by exact_mod_cast u]
+  have divs : preserves (s-1) f := by
+    intro i j le hj
+    by_cases eq : i=j
+    · simp [eq]
+    have he:=X.congruent (by omega) hs hf (i:=i) (d:=j-i) (by omega) (by omega)
+    rw [show i+(j-i)=j by omega] at he
+    have dg := Nat.modEq_iff_dvd.mp (show X.pos j ≡ X.pos i [MOD j-i] from he)
+    rw [Nat.cast_sub le] at dg
+    obtain ⟨k,hk⟩:=dg
+    refine ⟨k+p,?_⟩
+    dsimp [f];linear_combination hk
+  obtain ⟨b,b0,b4,hb⟩:=affine_long (N:=s-1) hp (by omega) f zero bound
+    (fun _ _ le hi => mono le (by omega)) divs
+  let d:=p-b.toNat
+  have cast : (d:ℤ)=(p:ℤ)-b := by dsimp [d];rw [Nat.cast_sub (by omega),Int.toNat_of_nonneg b0]
+  refine ⟨d,by omega,by omega,?_⟩
+  intro i hi
+  have eq:=hb i (by omega)
+  have goal : (X.pos i:ℤ)=X.pos 0+(i:ℤ)*d := by
+    dsimp [f] at eq;rw [cast];linear_combination -eq
+  exact_mod_cast goal
+
+lemma cover_residues {p d : ℕ} {H : Finset ℕ} (hf : hits p H) (hd : 0 < d) (less : d < p) :
+    range d ⊆ H.image (·%d) := by
+  intro r hr
+  have hr':=mem_range.mp hr
+  have top:=Nat.mul_le_mul_right p (show d ≤ p-1 by omega)
+  have e : (p-1)*d+d=d*p := by rw [←Nat.succ_mul,show (p-1).succ=p by omega,Nat.mul_comm]
+  obtain ⟨k,hk,hm⟩:=hf r d hd (by omega)
+  exact mem_image.mpr ⟨_,hm,by simp [Nat.add_mod,Nat.mod_eq_of_lt hr']⟩
+
+theorem Rows.constant {p s : ℕ} {H : Finset ℕ} (X : Rows p s H) (hp : 59 ≤ p)
+    (hs : s < p) (long : p ≤ 2*s+1) (hf : hits p H) (hc : H.card ≤ p) :
+    ∀ i < s, X.pos i=X.pos 0+i*p := by
+  obtain ⟨d,low,high,eq⟩:=X.linear hp hs long hf
+  suffices d=p by simpa [this] using eq
+  by_contra hn
+  let A:=(range s).image X.pos
+  have inj : Set.InjOn X.pos (range s : Finset ℕ) := by
+    intro i hi j hj e
+    have a:=eq i (mem_range.mp hi)
+    have b:=eq j (mem_range.mp hj)
+    exact Nat.eq_of_mul_eq_mul_right (by omega : 0 < d) (by omega)
+  have cardA : A.card=s := by simp [A,card_image_of_injOn inj]
+  have sub : A ⊆ H := by
+    intro x hx;obtain ⟨i,hi,rfl⟩:=mem_image.mp hx;exact X.mem _ (mem_range.mp hi)
+  have sur:=cover_residues hf (by omega : 0 < d) (by omega : d < p)
+  have small : H.image (·%d) ⊆ insert (X.pos 0%d) ((H\A).image (·%d)) := by
+    intro v hv;obtain ⟨x,hx,rfl⟩:=mem_image.mp hv
+    by_cases ha : x ∈ A
+    · obtain ⟨i,hi,rfl⟩:=mem_image.mp ha
+      rw [eq i (mem_range.mp hi),Nat.add_mul_mod_self_right]
+      exact mem_insert_self ..
+    · exact mem_insert_of_mem (mem_image.mpr ⟨_,mem_sdiff.mpr ⟨hx,ha⟩,rfl⟩)
+  have bound:=card_le_card (sur.trans small)
+  have insertBound:=card_insert_le (X.pos 0%d) ((H\A).image (·%d))
+  have im:=card_image_le (s:=H\A) (f:=fun x=>x%d)
+  have rem:=card_sdiff_of_subset sub
+  rw [card_range] at bound
+  omega
+
+def reflected (B : ℕ) (H : Finset ℕ) := H.image (fun x => B-x)
+
+lemma reflected_mem {B : ℕ} {H : Finset ℕ} {x : ℕ} (hx : x ≤ B) (inside : ∀ y ∈ H, y ≤ B) :
+    B-x ∈ reflected B H ↔ x ∈ H := by
+  constructor
+  · intro h
+    obtain ⟨y,hy,eq⟩:=mem_image.mp h
+    have le:=inside y hy
+    change B-y=B-x at eq
+    rwa [show y=x by omega] at hy
+  · intro h
+    exact mem_image.mpr ⟨_,h,rfl⟩
+
+lemma reflect_hits {p : ℕ} {H : Finset ℕ} (hf : hits p H) :
+    hits p (reflected ((p-1)*p) H) := by
+  intro a d hd fit
+  let B:=(p-1)*p
+  let a':=B-(a+(p-1)*d)
+  have rev : a'+(a+(p-1)*d)=B := Nat.sub_add_cancel fit
+  obtain ⟨i,hi,hm⟩:=hf a' d hd (by dsimp [B] at rev;omega)
+  refine ⟨p-1-i,by omega,mem_image.mpr ⟨_,hm,?_⟩⟩
+  have eq : (p-1-i)*d+i*d=(p-1)*d := by rw [←Nat.add_mul,Nat.sub_add_cancel (by omega)]
+  change B-(a'+i*d)=a+(p-1-i)*d
+  omega
+
+lemma fiber_bounds {p r x : ℕ} (hp : 1 < p) (hr : r < p) (hx : x ∈ fiber p r) :
+    x ≤ (p-1)*p := by
+  obtain ⟨j,hj,rfl⟩:=mem_image.mp hx
+  have hj':=mem_range.mp hj
+  by_cases hz : r=0
+  · subst r
+    simp at hj'
+    simpa using Nat.mul_le_mul_right p (show j ≤ p-1 by omega)
+  · rw [if_neg hz] at hj'
+    have top:=Nat.mul_le_mul_right p (show j+1 ≤ p-1 by omega)
+    rw [Nat.succ_mul] at top
+    omega
+
+lemma fiber_of_reflected {p r : ℕ} {H : Finset ℕ} (hp : 1 < p) (hr : r < p)
+    (inside : ∀ x ∈ H, x ≤ (p-1)*p) (full : fiber p r ⊆ reflected ((p-1)*p) H) :
+    ∃ t < p, fiber p t ⊆ H := by
+  let B:=(p-1)*p
+  have rb : r ≤ B := by
+    have hh:=Nat.mul_le_mul_right p (show 1 ≤ p-1 by omega)
+    dsimp [B];omega
+  let t:=(B-r)%p
+  have ht : t < p := Nat.mod_lt _ (by omega)
+  refine ⟨t,ht,?_⟩
+  intro x hx
+  have xb : x ≤ B := fiber_bounds hp ht hx
+  have eq:=(mem_fiber hp ht xb).mp hx
+  have d:=Nat.modEq_iff_dvd.mp (show x ≡ B-r [MOD p] from eq)
+  have dr : (p:ℤ) ∣ ((B-x:ℕ):ℤ)-r := by
+    rw [Nat.cast_sub rb] at d
+    rw [Nat.cast_sub xb]
+    convert d using 1;ring
+  have residue : (B-x)%p=r := by
+    have u := Nat.modEq_iff_dvd.mpr dr
+    exact (show (B-x)%p=r%p from u.symm).trans (Nat.mod_eq_of_lt hr)
+  have mirror := full ((mem_fiber hp hr (by change B-x ≤ B;omega)).mpr residue)
+  exact (reflected_mem xb inside).mp mirror
+
+lemma large_lcm (q : ℕ) (hq : 29 ≤ q) : (q*(2*q+1))^2 < Nat.lcmUpto q := by
+  have powBound (n : ℕ) (hn : 29 ≤ n) : 18*n^5 < 2^n := by
+    induction n,hn using Nat.le_induction with
+    | base => decide
+    | succ n hn ih =>
+      obtain ⟨t,rfl⟩:=Nat.exists_eq_add_of_le hn
+      rw [pow_succ (2:ℕ)]
+      nlinarith only [ih,show 18*((29+t)+1)^5 ≤ 2*(18*(29+t)^5) by
+        ring_nf
+        omega]
+  have h:=Chebyshev.two_pow_le_mul_lcmUpto q
+  have z:=powBound q hq
+  by_contra! small
+  have up:=Nat.mul_le_mul_left (q+1) small
+  have est : (q+1)*(q*(2*q+1))^2 ≤ 18*q^5 := by
+    obtain ⟨t,rfl⟩:=Nat.exists_eq_add_of_le hq
+    ring_nf
+    omega
+  omega
+
+lemma long_left_fiber {p s : ℕ} {H : Finset ℕ} (hp : p.Prime) (hp59 : 59 ≤ p)
+    (hs : s < p) (long : p ≤ 2*s+1) (hf : hits p H) (hc : H.card ≤ p)
+    (inside : ∀ x ∈ H, x ≤ (p-1)*p) (pivot : s*p ∈ H) : ∃ r < p, fiber p r ⊆ H := by
+  obtain ⟨X⟩:=rows_exist hp.one_lt hs hf hc pivot
+  have flat:=X.constant hp59 hs long hf hc
+  let B:=(p-1)*p
+  let r:=X.pos 0
+  have hr : r < p := by simpa [r] using X.hi 0 (by omega)
+  have pre (i : ℕ) (hi : i < s) : r+i*p ∈ H := (flat i hi) ▸ X.mem i hi
+  refine ⟨r,hr,?_⟩
+  by_contra nonfull
+  have bad : ∃ j, r+j*p ≤ B ∧ r+j*p ∉ H := by
+    obtain ⟨x,hx,hmiss⟩:=Finset.not_subset.mp nonfull
+    have xb:=fiber_bounds hp.one_lt hr hx
+    obtain ⟨j,_,rfl⟩:=mem_image.mp hx
+    exact ⟨j,by dsimp [B];omega,by rwa [Nat.add_comm]⟩
+  classical
+  let j:=Nat.find bad
+  obtain ⟨hit,miss⟩:=Nat.find_spec bad
+  change r+j*p ≤ B at hit
+  change r+j*p ∉ H at miss
+  have past : s ≤ j := by by_contra! small;exact miss (pre j small)
+  let q:=p/2
+  have odd:=hp.odd_of_ne_two (by omega)
+  have pq : p=2*q+1 := by obtain ⟨v,hv⟩:=odd;dsimp [q];omega
+  have hq : 29 ≤ q := by omega
+  have qj : q ≤ j := by omega
+  let a:=B-(r+j*p)
+  have sumA : a+(r+j*p)=B := Nat.sub_add_cancel hit
+  have endOK : a+q*p ≤ B := by have := Nat.mul_le_mul_right p qj;omega
+  have absent : a ∉ reflected B H := fun hin => miss ((reflected_mem hit inside).mp hin)
+  have run (i : ℕ) (one : 0 < i) (le : i ≤ q) : a+i*p ∈ reflected B H := by
+    have eq : (j-i)*p+i*p=j*p := by rw [←Nat.add_mul,Nat.sub_add_cancel (by omega)]
+    have hb : r+(j-i)*p ≤ B := by omega
+    have mem : r+(j-i)*p ∈ H := by
+      by_contra hn
+      exact Nat.find_min bad (show j-i < j by omega) ⟨hb,hn⟩
+    rw [show a+i*p=B-(r+(j-i)*p) by omega]
+    exact (reflected_mem hb inside).mpr mem
+  have h:=column_lcm_bound hp (reflect_hits hf) (card_image_le.trans hc)
+    (by omega : 0 < q) endOK absent run
+  have opp:=large_lcm q hq
+  rw [←pq] at opp
+  omega
+
+/-- The converse to Remark 2.10 for every prime from 59 onward. -/
+theorem general_converse {p : ℕ} (hp : p.Prime) (hp59 : 59 ≤ p)
+    {H : Finset ℕ} (hf : hits p H) (hc : H.card ≤ p) :
+    ∃ r < p, ∃ t < p, H=proposed p r t := by
+  let B:=(p-1)*p
+  let A:=H.filter (· ≤ B)
+  have sub : A ⊆ H := filter_subset _ _
+  have ha : A.card ≤ p := (card_le_card sub).trans hc
+  have inside : ∀ x ∈ A, x ≤ B := fun _ hx => (mem_filter.mp hx).2
+  have coverA : hits p A := by
+    intro a d hd fit
+    obtain ⟨i,hi,h⟩:=hf a d hd fit
+    have le:=Nat.mul_le_mul_right d (show i ≤ p-1 by omega)
+    exact ⟨i,hi,mem_filter.mpr ⟨h,by dsimp [B];omega⟩⟩
+  obtain ⟨s,hs,hm⟩:=coverA 0 p (by omega) (by simp)
+  simp only [zero_add] at hm
+  have full : ∃ r < p, fiber p r ⊆ A := by
+    by_cases long : p ≤ 2*s+1
+    · exact long_left_fiber hp hp59 hs long coverA ha inside hm
+    let s':=p-1-s
+    have e : s'*p+s*p=B := by dsimp [s',B];rw [←Nat.add_mul,Nat.sub_add_cancel (by omega)]
+    have pv : s'*p ∈ reflected B A := mem_image.mpr ⟨_,hm,by omega⟩
+    have ins : ∀ x ∈ reflected B A, x ≤ B := by
+      intro x hx;obtain ⟨y,_,rfl⟩:=mem_image.mp hx;omega
+    obtain ⟨r,hr,h⟩:=long_left_fiber hp hp59 (show s' < p by dsimp [s'];omega)
+      (show p ≤ 2*s'+1 by dsimp [s'];omega) (reflect_hits coverA) (card_image_le.trans ha) ins pv
+    exact fiber_of_reflected hp.one_lt hr inside h
+  obtain ⟨r,hr,whole⟩:=full
+  exact ⟨r,hr,classify_of_fiber hp.one_lt hf hc hr (whole.trans sub)⟩
+
 end MixedRigidity
 #print axioms MixedRigidity.cover
-#print axioms MixedRigidity.proposed_card
-#print axioms MixedRigidity.classify_of_fiber
 #print axioms MixedRigidity.family_injective
 #print axioms MixedRigidity.family_card
-
-#print axioms MixedRigidity.contiguous_multiples
-
-#print axioms MixedRigidity.boundary_divisors
-
-#print axioms MixedRigidity.in_interval
-#print axioms MixedRigidity.classification
-
-#print axioms MixedRigidity.boundary_lcm
-#print axioms MixedRigidity.boundary_exponential
-
-#print axioms MixedRigidity.boundary_two_offsets
 #print axioms MixedRigidity.column_lcm_bound
-
 #print axioms MixedRigidity.two_column_runs
+#print axioms MixedRigidity.affine_long
+#print axioms MixedRigidity.Rows.constant
+#print axioms MixedRigidity.general_converse

@@ -2,7 +2,7 @@
 
 Consider the interval [0,p(p−1)], with p prime and p ≥ 7. A set of at most p holes intersects every positive-step p-term arithmetic progression precisely when it consists of a full residue class modulo p together with a multiple of p. When the full class is the multiples of p, the additional point is already in that class. Translation by one gives the assertion of Maran, Reddy, Sharma and Tripathi in their one-based coordinates. [Original question, Remark 2.10](https://web.iitd.ac.in/~atripath/publications/mixed_van_der_Waerden.pdf)
 
-The argument below proves the converse for p ≥ 59. The finite certificates in this directory cover all smaller primes in the statement. The family description, count and column lemma have independent Lean proofs. The new long-side argument is given here as a mathematical proof.
+The argument below proves the converse for p ≥ 59. The finite certificates in this directory cover all smaller primes in the statement. The Lean theorem `MixedRigidity.general_converse` proves the converse for every prime p ≥ 59 directly from the covering definition. Its axiom audit reports propositional extensionality, classical choice and quotient soundness. The same source proves the forward direction and the count.
 
 ## The long side of a pivot
 
