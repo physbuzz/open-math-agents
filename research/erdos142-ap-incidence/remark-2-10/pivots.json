@@ -1,0 +1,668 @@
+{
+  "41": [
+    {
+      "p": 41,
+      "t": 0,
+      "cnf_sha256": "21c6ae28d1ec5dc29b39528c614ab211180b9c32dfae8424b77ac00813831f4f",
+      "lrat_sha256": "409a2d40b89f6bd97f867cf5bd89387761c931ede17f972e52e24b8e68f2642b",
+      "check": "VERIFIED 157495 clauses and 2546 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 1,
+      "cnf_sha256": "fc079d32d8c176c301ac53cda28fa5c0fb6a6fdc4a25ad10335fdadf8b665454",
+      "lrat_sha256": "7cfaf6b48e5bb96b2225e93dc58a3d02acfac1f9dc530a02def99fe96551d6eb",
+      "check": "VERIFIED 153677 clauses and 2661 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 2,
+      "cnf_sha256": "61de62d27a1811b6636116bb1d6127c3ae7169a21f7122a593825ccbcdf351cf",
+      "lrat_sha256": "b5a227dc3ae3281d9a2998f47d993113be565b60ebd3a4b9c08045a1e4e70474",
+      "check": "VERIFIED 150738 clauses and 166 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 3,
+      "cnf_sha256": "9b224f4cd92ffed9c26b1fdd3b373740bcd112d0997772391e0ef1c8b7ac50ba",
+      "lrat_sha256": "6b0a83ea7d8ade0fa0580a63d77ae48c7ca4d03f8fd4053c1af88ad129c8194f",
+      "check": "VERIFIED 148941 clauses and 173 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 4,
+      "cnf_sha256": "0d2d669618af5dbe86576dec3ed8f24836ce46a2e1e8485afa6fed7844a5cafa",
+      "lrat_sha256": "9c0d70006fc204fd435d696df72fc098b79bfb5893b4e5e29ae20cad514aa804",
+      "check": "VERIFIED 144481 clauses and 3904 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 5,
+      "cnf_sha256": "825cb178f24ae98da0f3d37a8a74adde63c8bb260cec0f926158a6868de86236",
+      "lrat_sha256": "99a244fc62a608baefc69b2654def76bead3cc5ec2b4a4aa7b374fe1a3471d78",
+      "check": "VERIFIED 144654 clauses and 620 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 6,
+      "cnf_sha256": "a4ca32966b580af560632e1436857f2b61f4efb7ed1b09384f5f52d9ef96f02c",
+      "lrat_sha256": "2c697560371e5ddd8a253131665c8dd994b0b6849d0fb8d1c256735dfab8b71e",
+      "check": "VERIFIED 144284 clauses and 6497 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 7,
+      "cnf_sha256": "9e55ebde700612dbf6a52d8ef9afd623cdb530b8392bf07454afb59ecaca82e0",
+      "lrat_sha256": "8bad7e9cfa1bc6a937463f7ea092289796229117005703077ac2aed9e5ecd891",
+      "check": "VERIFIED 144966 clauses and 4387 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 8,
+      "cnf_sha256": "857dd9a0fa96c9ff9a2e259ee1f587bd2695d6a1138e1c5684f19b1ef5987529",
+      "lrat_sha256": "af545c8171a963311e42609a912f91f361bb578d00b42adcb5d3d7a34af2c576",
+      "check": "VERIFIED 144639 clauses and 7043 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 9,
+      "cnf_sha256": "78e3ae90a3be1b7b05c7c1aa03a77e065ca691ece5b4307b3c636b10e3ae1ae0",
+      "lrat_sha256": "a7ee5a33cde122006251405d00c69a59af3762a7957ca39a197f270a97ed91f2",
+      "check": "VERIFIED 144690 clauses and 3633 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 10,
+      "cnf_sha256": "571e73a37a411396bf0c1accebefe8d97a4ed6a8273252edf9bf2dd6c19f6e39",
+      "lrat_sha256": "31bcfe0ba06a4931724b557c2978fddda8e28de53b663a8d4ca832162db7ed0c",
+      "check": "VERIFIED 142642 clauses and 6019 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 11,
+      "cnf_sha256": "6cdcd1b4c242ef3727dc99f8da9f159b947eda51a9c4d193dfbe62731dea1d80",
+      "lrat_sha256": "e7f7ad9996f0ca9d74151a3dd2e02f0c42637e2faf22530675fc68bc5c02a23a",
+      "check": "VERIFIED 143049 clauses and 3092 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 12,
+      "cnf_sha256": "e07070ddaf2d0170509e28e9bb22ced66835ad9a79db1dee08a4a2c7314056e5",
+      "lrat_sha256": "1e53ac14f94f54ff3fa08573c022340b0a5ff7120aa6b71d73d3a1ef5e6354ac",
+      "check": "VERIFIED 141571 clauses and 8544 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 13,
+      "cnf_sha256": "caa56cc4a61f7f20f2a864120854d0df3cfc7d246c5dc3578b4644a17c8b58cb",
+      "lrat_sha256": "8b1326fce3bf14c2e51b3b457f2c3dec37eb1b3012bc34e16b953c98f90a76f5",
+      "check": "VERIFIED 141649 clauses and 2701 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 14,
+      "cnf_sha256": "fe5d212addf1ec27fdc598874b901c066e3c20aa129831d3ec6c1e5f30c38e0b",
+      "lrat_sha256": "83fb16684f36c53c302b1def45086ff1f096addba75768431622730764cd396d",
+      "check": "VERIFIED 141585 clauses and 4764 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 15,
+      "cnf_sha256": "6864760d558aeadefb310807f827c529e7ca5cf1cb19b30641779dd7cfe772dd",
+      "lrat_sha256": "6fa37df12e4763b51bf1ecdc113c01b79b677924b9d26ec65c2af79cf5827078",
+      "check": "VERIFIED 141522 clauses and 12914 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 16,
+      "cnf_sha256": "ceb01f594382f1d110d62016c10c1d7bf72bed50267c9e83f5aed75dcc34b83c",
+      "lrat_sha256": "235ef14290e468c6c33b7a2a606f14b10e149e6f3958e16b2fcc0e3ebf0bef0b",
+      "check": "VERIFIED 141458 clauses and 1628 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 17,
+      "cnf_sha256": "56e9d041c1871c1d5dd6b4a37c3ab5be294ac0298b99d63bb406aef4318267e3",
+      "lrat_sha256": "af91c96ebd6fc6706687bc1bd2cf71a4393aaae511e344ba506ff46b73a4694a",
+      "check": "VERIFIED 141666 clauses and 8717 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 18,
+      "cnf_sha256": "462c21974d8ffa54eb2d791e51eca1a41a660d2ff6f5b7656991b96ee06c1a61",
+      "lrat_sha256": "66ca56c52d2e98dbe083f09c02c15ee982117e5b1ec5448a0e831d217c990e17",
+      "check": "VERIFIED 141036 clauses and 5366 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 19,
+      "cnf_sha256": "7bbb18f3b16191eb959cd1bd2f892483f83bc7ef84cf6508bea229492a3fbbb8",
+      "lrat_sha256": "f76b6abe4dffe9d3018b5f7645e9e77fe3a569858973fe0187028ae582af1873",
+      "check": "VERIFIED 141359 clauses and 5659 LRAT actions"
+    },
+    {
+      "p": 41,
+      "t": 20,
+      "cnf_sha256": "824401f91781f4687519e76ad2e3f957d71c765a03ff02e7e2e9b8927dc95410",
+      "lrat_sha256": "4daca18cc6e287a3c4891b55def4e4c85fffd8a9204ff49a25b47bf33b5aadff",
+      "check": "VERIFIED 141358 clauses and 3897 LRAT actions"
+    }
+  ],
+  "43": [
+    {
+      "p": 43,
+      "t": 0,
+      "cnf_sha256": "c819fa0b1b801bfe9e4b3ce3fbed5345b27e779bb78e521b6bfebd1135d7d270",
+      "lrat_sha256": "a83bb95764003318be0717c7e0028149e33ac78cb4b9d21c76ec10fc390b1873",
+      "check": "VERIFIED 184762 clauses and 2821 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 1,
+      "cnf_sha256": "ef33ae0c4d76d633cbdc3d79915680008e75c083e32d99c3397fa5288d9aab97",
+      "lrat_sha256": "e3bef5680aaa7aaf003ded693f0ed3805a539157c07427d3dfe8d20d233d2d1e",
+      "check": "VERIFIED 180485 clauses and 2964 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 2,
+      "cnf_sha256": "3246401b83cc679ad0075847e983ef52873a5b0d3f314fd328052ad25678a976",
+      "lrat_sha256": "c7e9c5bf563fe6f8b7234543b873e6261b29a4f2c722806bb36b04ce42f9531f",
+      "check": "VERIFIED 172723 clauses and 262 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 3,
+      "cnf_sha256": "6c88a575a1164210558ff1d3180cfb5eec5c61c38b6a1c7e7fd3a19ac4e3e41c",
+      "lrat_sha256": "6368d09ff91b441f104657d5469f3416ab45f53d106d3b5d3522423dcdcd6c7b",
+      "check": "VERIFIED 170783 clauses and 282 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 4,
+      "cnf_sha256": "8fe1582d223b2572b50ebc92b1fee55c99cff4c231d321210595021ad1ae2f7d",
+      "lrat_sha256": "92b0eed49d9ce9aa8b8549b7f315cd9313a8343f02741a2e0a5ca2607312e75a",
+      "check": "VERIFIED 169625 clauses and 1017 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 5,
+      "cnf_sha256": "2842c80dd6d57e3d181d24dbd103494acd1b088e0268a691d938ca273ddaf1d2",
+      "lrat_sha256": "49d41b89724bd0208812e496a31c50b9096f2ccc5d350f4c064ab0ddaae113b5",
+      "check": "VERIFIED 169742 clauses and 5558 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 6,
+      "cnf_sha256": "7eda1ba700727ace4258163852c1fb2c7de3200e1f357084e90c716383c25f3e",
+      "lrat_sha256": "dcf4f46481e5d2398b3ed34fae05c494b110cc918e66a7d057a469e7720dbb24",
+      "check": "VERIFIED 166083 clauses and 3705 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 7,
+      "cnf_sha256": "ccccd19ee50c8c2af00d53d0db040349704a0fef0ba4f093726c7b3a4c7a80b8",
+      "lrat_sha256": "1660ad203e9ee04f48381eeeda948a2ced79bb661c11b82c833847ca792ad93f",
+      "check": "VERIFIED 166920 clauses and 5769 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 8,
+      "cnf_sha256": "3214e03efafaade00e3b9ba35f00eafd466b53f077583ceca980e9b505eb1d6f",
+      "lrat_sha256": "ba23b433f58aa6ef4ac016c761c5b84fa801241a49cd9a9da879857d9cd17a74",
+      "check": "VERIFIED 166593 clauses and 5153 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 9,
+      "cnf_sha256": "27be6b06c2cad286290bf5fb5682765e7f40258cca40c54a82297787c228e840",
+      "lrat_sha256": "77fa8861018538bd0fe875a5243110fe8231d109d776409ee741e62c9a2fdfbc",
+      "check": "VERIFIED 166650 clauses and 6127 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 10,
+      "cnf_sha256": "888cd3e4d2dcd5d4d0edbe14dfeec55fb63d0b8a7fab11d716b39ed490aa7249",
+      "lrat_sha256": "bbdc8857ea85dda128195446081a64f310c315c5a7c078df9f81e19e6f4c72c0",
+      "check": "VERIFIED 166387 clauses and 4347 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 11,
+      "cnf_sha256": "f310bc8ef8119189742e77d240502c0d96828fe22b8186dbfcfa578167281f1b",
+      "lrat_sha256": "16aab49fa8d717bfe6f281f4b65054364212d0e394c75b22238303e0c9372b93",
+      "check": "VERIFIED 166818 clauses and 5284 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 12,
+      "cnf_sha256": "c3fdddf7b45db797666141b26ccdd41b622ded89532190afb8f406c3dac2bc5b",
+      "lrat_sha256": "7b1612b0b812bbb3eee5e4b9e29fc236f135cd53f9e0349394b8fdfa13497195",
+      "check": "VERIFIED 165018 clauses and 3703 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 13,
+      "cnf_sha256": "ef40404796a43e4d4e3736569c6a034554069cbf684901ad42010d5aa8330c8b",
+      "lrat_sha256": "3c3299f83b2d11b30b6c9f06719720fbca01272f0ab3aa3a0a511d1ce684b5a6",
+      "check": "VERIFIED 165081 clauses and 7036 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 14,
+      "cnf_sha256": "a6a20ad2259fdab15591723ba9d613cec0adb1c56e86dee3b934958ad1c834f3",
+      "lrat_sha256": "540743151abae5b8dd08d5a3a90f6cf78aa99704776e3a79032e5b60045faef7",
+      "check": "VERIFIED 163775 clauses and 9856 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 15,
+      "cnf_sha256": "3f3999ac45e1af4920ca355e09c25f90e6a6ada3c6f1b5f920c4b521250b6438",
+      "lrat_sha256": "da1e9e2d734715916958f8c0e1d14f6504a47ec7d8a219508624586c296a39cc",
+      "check": "VERIFIED 163713 clauses and 10673 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 16,
+      "cnf_sha256": "3c66739fe5fc8766cd0925df80912f1e4588cb4cff82716f1e26cd5fd5b43bc3",
+      "lrat_sha256": "62aba4108349259191289854f9e33d031a3ef00db53c1c6e2341eeed8f210db2",
+      "check": "VERIFIED 163652 clauses and 2639 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 17,
+      "cnf_sha256": "7d474d380480c3a53b0fbfb953794ecd898e9b8d55acf818dbb244a36833acde",
+      "lrat_sha256": "98de83fd3d4fbc2aceb684e40f23d5c1473c42e5fecc62297591119211aa748d",
+      "check": "VERIFIED 163862 clauses and 10785 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 18,
+      "cnf_sha256": "57070e88999736d3f7d4bb0d56a76771deaa13d415ee7f80a6dfaf92a0d9be56",
+      "lrat_sha256": "ef14641e254384b674d596ad77db6f117180cb4bd13d79502f399fa72b1736b4",
+      "check": "VERIFIED 163817 clauses and 6686 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 19,
+      "cnf_sha256": "bff39d0ff450d313fc2b4584ba9d790f408a4d3c51c2cb6f31cf9a61225070af",
+      "lrat_sha256": "e958a50341213392001f1c82c93e8618e220a8e2bf9917f11407e4361b5da961",
+      "check": "VERIFIED 164114 clauses and 8542 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 20,
+      "cnf_sha256": "c45de8005d4103290fc170e92c4d4516fd6fb720119df5f8ae94cde04b91e907",
+      "lrat_sha256": "59490b07f5ea78fd5dfe6ee4b778b8be6ae47f64d73c0e1d454723817552c957",
+      "check": "VERIFIED 163545 clauses and 5064 LRAT actions"
+    },
+    {
+      "p": 43,
+      "t": 21,
+      "cnf_sha256": "fcc10a79d29e9b934d1ba4af0773a416bc5f205645c442234243f4c619ed3351",
+      "lrat_sha256": "edab8da19b6235afbe0d88b7ff6ee7cfa6416193b2bfb6cc8a4ca2b2a1cca73b",
+      "check": "VERIFIED 163544 clauses and 6618 LRAT actions"
+    }
+  ],
+  "47": [
+    {
+      "p": 47,
+      "t": 0,
+      "cnf_sha256": "76d458bb28e9ab468b3b6a8796c73580fe86e980bf01ee051523f6715dfa59e3",
+      "lrat_sha256": "bd75a7c944ce1922012fdfe399ce306a405a7752ab589de78a1bd7aee65c1a42",
+      "check": "VERIFIED 242481 clauses and 154 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 1,
+      "cnf_sha256": "e8f70ea7c3cc51d6f40802ebd6624d358f8b726e52a5567cb3c9a1d75daee628",
+      "lrat_sha256": "f803e6c97b6c30062a1636b5e2cf0921808d403398c8de5d22aef0f89f2a1565",
+      "check": "VERIFIED 237344 clauses and 3513 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 2,
+      "cnf_sha256": "0d1716913647cb835a89d31313c91a31eebfcf3f261b0d344628bcedad99e156",
+      "lrat_sha256": "63dd889d15fcfb8cd193e97c31732d79d7286bb8f9e6a8d7adee71f03733dc9a",
+      "check": "VERIFIED 233355 clauses and 144 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 3,
+      "cnf_sha256": "0092ddd39896b7e73ee09caff03461a82f18170001c0316902c7daea02c2ee1f",
+      "lrat_sha256": "1c219b524ce268996da179749b2080c704e6f6ece74f880adb4f1404996985eb",
+      "check": "VERIFIED 230862 clauses and 179 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 4,
+      "cnf_sha256": "b371ddda8a8309d3c6a50388303090ca4bdd8e48c121756cf91455572406704b",
+      "lrat_sha256": "b6de65a4eeefd52d5cc2d9c31031ddb322d6e08f4127b43f67b6e9da5baab64d",
+      "check": "VERIFIED 224619 clauses and 5986 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 5,
+      "cnf_sha256": "0cca0c88138fe62288ae4f470cc50e55a9e57fd9a3a11b2197641f0659c7df91",
+      "lrat_sha256": "706b763f58203d082bc607e1ad12dfc131fbb9fc85da6d0ef11d93af8e02dcf1",
+      "check": "VERIFIED 224707 clauses and 4514 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 6,
+      "cnf_sha256": "cba65436623ef9a279a4e1c7c08fa9f93220d6379806778291495c0282ed3ab7",
+      "lrat_sha256": "6d271f70ce6f4bc56237e1091ae647474db09d0ca093e482714c2dfd63ef76e2",
+      "check": "VERIFIED 220046 clauses and 6823 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 7,
+      "cnf_sha256": "671659fe7037d9164e4452c1dc6c39b2e1bbc3a42dc151618de939ee42df16fd",
+      "lrat_sha256": "68cbcf5b4f51d121841e83b4d4ff84903430978f08a87468f9911c9b5335a262",
+      "check": "VERIFIED 221082 clauses and 6363 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 8,
+      "cnf_sha256": "4c5a0a772fb61b963e4137c0c3062fdfd498a9e364c029fc232e31fbfc70446a",
+      "lrat_sha256": "37287c891fdcc5acfdcaf242dfa0ad87b782ba5c7e18d37f0d99021d7fec1e80",
+      "check": "VERIFIED 220640 clauses and 9773 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 9,
+      "cnf_sha256": "e644fd2fdce617b84c595115a86d07e280294d8f02bd07ddc6ffa27c264e5633",
+      "lrat_sha256": "c831fd54d065d55ab4459b7940ffe6cd2784cacc8398ea1f7d91271d49db41ba",
+      "check": "VERIFIED 220678 clauses and 6366 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 10,
+      "cnf_sha256": "ce44d4cca16c0effd27bdfeb1a6d5e54e38f50699c3a713921e7398e7e4979ba",
+      "lrat_sha256": "515482b8f31e1969036fe9d9cea2eb65ec57a2a2f84d522ff35eda988138ef5c",
+      "check": "VERIFIED 217542 clauses and 10507 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 11,
+      "cnf_sha256": "2f7d5e1b65fa1de6f6062fdc03e39d4387ef743c4d7fb1e25a9a973092f88adb",
+      "lrat_sha256": "90c02971b114187dd5a63f77867ca7941fc8c8562843fcb1c95273dfb0fa11b0",
+      "check": "VERIFIED 218135 clauses and 14083 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 12,
+      "cnf_sha256": "9849271ab3aa79ad8aa88b7fe51c010f9301d015c240d078cefd0b1a907773b6",
+      "lrat_sha256": "1115655d46c5672e96bcf481a06383588bd19291b77f0f0ffdcb341e9a6726d0",
+      "check": "VERIFIED 217958 clauses and 7893 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 13,
+      "cnf_sha256": "4f4a0929d87ba0400f9fa7f8758b158429e24fab7008bfd0c15250dcb78143bd",
+      "lrat_sha256": "1f79ed67e1bb1e5dbef6f959fb7b4bdc8f2691cef048dcf4eae8b11b7bf87d40",
+      "check": "VERIFIED 218127 clauses and 8070 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 14,
+      "cnf_sha256": "7ef61fdf81b32510d04c1cbd42ccfdae90ab57cf3ea7b6178139db2dac705ee9",
+      "lrat_sha256": "76db40379f793197a787cf70f71d6c20f89bba387d83e776b4ad904d88005c91",
+      "check": "VERIFIED 217982 clauses and 7119 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 15,
+      "cnf_sha256": "c2ff2a9ac737ce834936a41e3638ff101fd1aa2638de94fc647a628fe959c128",
+      "lrat_sha256": "9bff30c3a6fcd2c32f01b7caf8db0b70f1873cae320917bb29732481b439785d",
+      "check": "VERIFIED 217836 clauses and 6430 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 16,
+      "cnf_sha256": "86929c8a76e96a8fa6481a17573b1865153dd4fbb0bd5048e2e52207a5b077c0",
+      "lrat_sha256": "e2cce4fa0af5252afd856ca3725f05bf3f2b27d1b2c62c42f8de355b9c037323",
+      "check": "VERIFIED 216372 clauses and 5843 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 17,
+      "cnf_sha256": "b4e9a7f64b0ad125093de032e2af265b0bd401313a12593776ec91caea380612",
+      "lrat_sha256": "d8482149d8ee8595ec5693f7d328373c9510f19ae9ca971fbdb2268fe91790ea",
+      "check": "VERIFIED 216546 clauses and 5955 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 18,
+      "cnf_sha256": "15b8b220c187f361077e9699e9b8efbb9471cad6cb5fdf486933c637aac8d271",
+      "lrat_sha256": "543992c3f3adaad36c19ec2950022c23cd72ea9c97f7ae300c23cd2e5eb12c73",
+      "check": "VERIFIED 215395 clauses and 8041 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 19,
+      "cnf_sha256": "8acadd6b7d63b8bcac369d0dccf1f0b11f8b2dd047a793aa44770828abc638f6",
+      "lrat_sha256": "8317189c02e773a7534530dfb87ce8efe293cebc4a6739b39128d0a0db8055f5",
+      "check": "VERIFIED 215695 clauses and 6991 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 20,
+      "cnf_sha256": "23f1cf21cdb2cff0247e540ddcb2188f4b1e238501b5bc580dc0926590c2e444",
+      "lrat_sha256": "83b2a4175527989c6ba223d0b7bc39f84be43ad16a270d41b91827c180694c69",
+      "check": "VERIFIED 215672 clauses and 6115 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 21,
+      "cnf_sha256": "f54f8774705266f6a7af5007d450d7d5721e851170661bd3b66413ba9081e3a0",
+      "lrat_sha256": "183926e60713f3735738cac7b8faeac658000f93506deb9bc22cbba7a8615952",
+      "check": "VERIFIED 215649 clauses and 9558 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 22,
+      "cnf_sha256": "7d660060c626acfcd4e69495d252f412ec8f6d510b997e3db5c36bfb19ba8b4a",
+      "lrat_sha256": "9593822e4db8ed7c758808854480c128dcc71872866afc229a43f589375c0127",
+      "check": "VERIFIED 215626 clauses and 7370 LRAT actions"
+    },
+    {
+      "p": 47,
+      "t": 23,
+      "cnf_sha256": "ff28d358645e5a7d91816a164c84fc325322de8c35e3006ff6afdcc0c90e657e",
+      "lrat_sha256": "d27d8eb10946616f4cf6ea2a2bf378e9d3a4533783487b25718267cf20c0c133",
+      "check": "VERIFIED 216108 clauses and 7848 LRAT actions"
+    }
+  ],
+  "53": [
+    {
+      "p": 53,
+      "t": 0,
+      "cnf_sha256": "e2a9005071195e089b789b87688d6c0b703b983e2ce047a9674212da019d85c0",
+      "lrat_sha256": "98526e04854b0437cdca7a469314696666c18003a205ab8e622b3e5a00881b8a",
+      "check": "VERIFIED 346395 clauses and 4243 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 1,
+      "cnf_sha256": "ca3f871fd4e5255b2f299314eca2779467a6c7b2b7f16faff27b49cd5ac3679b",
+      "lrat_sha256": "b478399929351377b4f8d9e3d96d5b6c4a45a69545fde2c2979550bfb2a66fa5",
+      "check": "VERIFIED 339887 clauses and 4420 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 2,
+      "cnf_sha256": "9fa57de31d84a0dfc43226a189c409214555ed0b2247ddc17505d49991c47ba8",
+      "lrat_sha256": "cbd9d9563d987e83f8ec60cc379118ab6a96b737c0f8b227b675f597bc5b2f69",
+      "check": "VERIFIED 334833 clauses and 162 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 3,
+      "cnf_sha256": "3c2e8ceea8921ab2e3d0c92f61042b72ea409f7a2a4f90bda584b58bf2457c36",
+      "lrat_sha256": "9df179a9b79c04ca9f54d2f2b72cb77032b8b92c0b2cbeec9ec7d05fb5a2e8de",
+      "check": "VERIFIED 331681 clauses and 218 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 4,
+      "cnf_sha256": "acddae4e29f3c1dd975424cdaa035eebeafda5579110cb8db69a838d54470888",
+      "lrat_sha256": "4f929c36ff52ad462f8ff37f03941c27fd5a07da54de67b50a366f910b5d1c43",
+      "check": "VERIFIED 329712 clauses and 6899 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 5,
+      "cnf_sha256": "bf7b68a182a42b81a6cd9d86dd5f3f17c1dc051ad632c4e04ef7722ba5bbb13d",
+      "lrat_sha256": "4916d30dc64d5e679f2ed3bc47a7cf4589dea29e5eb35074ec025343db0527de",
+      "check": "VERIFIED 329720 clauses and 6254 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 6,
+      "cnf_sha256": "4c3391da4b64f2f1242a9270f3cd89f8eed3e83d69e58ed84add38d863fc4477",
+      "lrat_sha256": "4437791df684a4879bcd0e44d2e340c67912974932dcf463f4093715b2f820a6",
+      "check": "VERIFIED 323334 clauses and 8964 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 7,
+      "cnf_sha256": "05598275a9ddac0b40aab48f7144898417ad84c5f62f597f0bd121d43fb3d72e",
+      "lrat_sha256": "a7407b095719900a502a8519d48d70ab70b147beeea4980697128936dda96bef",
+      "check": "VERIFIED 324578 clauses and 10051 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 8,
+      "cnf_sha256": "51ad96c3ab377bfa6c037c30ef816fe23b30ca52526e42ca31dc1379388b96f9",
+      "lrat_sha256": "d7de99e39fcdb5145d353426e0027c4b3ddb8e061964734a5f00303c392666fe",
+      "check": "VERIFIED 323891 clauses and 71931 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 9,
+      "cnf_sha256": "10d4e40b89792c246bef905953c98c7bd029916c0adc9476bf779dbdccf79e1d",
+      "lrat_sha256": "9e23afffa7a930a8d554142157aeb314ae7a7d931477e02c24ef499db8412a8b",
+      "check": "VERIFIED 323828 clauses and 4378 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 10,
+      "cnf_sha256": "050d900da5d9e1521338791e2304639c96b8439c2d9368d93a6f3fd051295661",
+      "lrat_sha256": "6ef4b05cf53004d15fed18e2be2207ced4d38fb8034e00fd2d507676a0f3fa4a",
+      "check": "VERIFIED 319265 clauses and 12915 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 11,
+      "cnf_sha256": "12a15643681b2ef01005ffafefdc44a371757fb3ab6ae9d2b09e57667eb5a2ad",
+      "lrat_sha256": "2d529e2db088012103b845cc6ceb4c13d89d8d82b05bc1aa6f51e205261b8be0",
+      "check": "VERIFIED 320017 clauses and 6559 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 12,
+      "cnf_sha256": "7f48e526c048a6f2e8a877ea5d48dec1aefd2e47ae1201b91c8094e1d8a80f31",
+      "lrat_sha256": "20c9652f5a67036fed3accfa8907c60cdec4cdc6de4dceb57de668719bb5543c",
+      "check": "VERIFIED 316348 clauses and 9950 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 13,
+      "cnf_sha256": "c67488a338b222f47f3e05ab1c562f9013821a3ad526b55d0bbebef9f48c8e89",
+      "lrat_sha256": "40dcf66b013dbc24dd678e8244209312e6996df612e9d70e62fb41f866bca04c",
+      "check": "VERIFIED 316682 clauses and 9945 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 14,
+      "cnf_sha256": "c8a14a5299620337717fddc74dec30a49c1fbdd9f06c1607663251dd085f9a26",
+      "lrat_sha256": "2246ba9f969541b85f3b6814b381f38b1950f19966776ca7af8c6d522605595d",
+      "check": "VERIFIED 316486 clauses and 6709 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 15,
+      "cnf_sha256": "fa49cf7b531c8923ac85881bf5d4b72f2a2d269f4d2001a5c1679c5012e349a3",
+      "lrat_sha256": "1149a52c90e7578e237f6f487d59e6de8019bb67b065882836d69cf6b30e8f86",
+      "check": "VERIFIED 316290 clauses and 9159 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 16,
+      "cnf_sha256": "b9940c9903f56602025776b5a505bd21dddbf266adcd741153dd367d16e7fc4d",
+      "lrat_sha256": "202c857f990f43f3479c22d1d278ca0bfd477fe5434f449d9bec3b246337286a",
+      "check": "VERIFIED 313920 clauses and 9796 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 17,
+      "cnf_sha256": "fec3bffe32ac07836ef004d0caa52238574c3dea31c531acae04114a9d79fed9",
+      "lrat_sha256": "c357816d20d58fc53f6e61bbee51e45dc6c0757c13ba81e3c177d2ff90e71b4e",
+      "check": "VERIFIED 314058 clauses and 10980 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 18,
+      "cnf_sha256": "ae76a26d7c7bd07e8a44768d3356281ab0a16368639ceba87193dc6c89fc3b54",
+      "lrat_sha256": "4c7e343569ce1b9efb5897faaf3429a67db2a1dee9c05f2d6eb4a2fde5ff83c3",
+      "check": "VERIFIED 313942 clauses and 5561 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 19,
+      "cnf_sha256": "8a1518fb8c3acb5e2c97f8fc3af9b247573dcf9d51c793f17af809d9a34e2593",
+      "lrat_sha256": "840e3ce3cbce6507404ee06b993bdaa16307318b6a0da46785183ea1fe7b311a",
+      "check": "VERIFIED 314169 clauses and 13114 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 20,
+      "cnf_sha256": "7806a30b411490f7309ee6973c4a9bf5d9281b8fd5dc9eb7f2e3a74e950e29b6",
+      "lrat_sha256": "adc38eac6b80dac924e90b2ae81bafcd0617c184f79fd8ad87bec08b5386b4cf",
+      "check": "VERIFIED 314072 clauses and 9115 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 21,
+      "cnf_sha256": "2076578afdfd04c0703d2c7fef69be6205284ef583f0f8e4957d54737197053e",
+      "lrat_sha256": "969d4e5da40262f98be834723e1770c4abdf580007301722b1b0a774087d3a45",
+      "check": "VERIFIED 313975 clauses and 5375 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 22,
+      "cnf_sha256": "6444e5c8f7e3e2d6542313cc07a6343051567e588e4df637489d3841fde852d4",
+      "lrat_sha256": "4ca87c36e90576d79e67e4984b374b84a4a3af66a6d83b4414414c336305af21",
+      "check": "VERIFIED 312727 clauses and 75683 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 23,
+      "cnf_sha256": "190f982e645fc0123a43cd4cfcf8a0a330b877e2b50c9fe29df52fa0344822c1",
+      "lrat_sha256": "8bd1dcb4ad1d38a3bc308ab0635595a272fe989715eb15fa6a5fd25a1bd2c955",
+      "check": "VERIFIED 313176 clauses and 7343 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 24,
+      "cnf_sha256": "314d99f0b951ad5055200c3a48db2c2cccffc65bd11df71f4d2f7da7075d05c4",
+      "lrat_sha256": "40534d6ee2c8d7e8729bd204b160266e272a928ca7f5a2ab3a96892cf4f04d43",
+      "check": "VERIFIED 312229 clauses and 7915 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 25,
+      "cnf_sha256": "77936d0bd375e8b1778686a3441cdd04631ef9661794b0d27a7cdd0677c54822",
+      "lrat_sha256": "137a07bbcde83d5e91e0a53b4cd2e3558d2b47e113805fb81bc7b1c77cf6943a",
+      "check": "VERIFIED 312229 clauses and 6705 LRAT actions"
+    },
+    {
+      "p": 53,
+      "t": 26,
+      "cnf_sha256": "fc121672d711283cdd5a87d88757c18c259615234baa14bf66f3dc1a83ba3c6e",
+      "lrat_sha256": "8d354b820259256095d055b1a81c28afec5980a09783ca399de405607d1de464",
+      "check": "VERIFIED 312228 clauses and 4916 LRAT actions"
+    }
+  ]
+}

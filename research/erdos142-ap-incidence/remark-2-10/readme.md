@@ -1,6 +1,6 @@
 # The structure of optimal mixed van der Waerden colorings at prime length
 
-For every prime from 7 through 37, the optimal unlabelled sets of exceptional points on the interval of length p(p−1)+1 are exactly the sets proposed in Remark 2.10. At p = 37 there are 1,333 such sets. The question appears on page 896 of Maran, Reddy, Sharma and Tripathi (2018). [Original paper](https://web.iitd.ac.in/~atripath/publications/mixed_van_der_Waerden.pdf)
+For every prime p ≥ 7, the optimal unlabelled sets of exceptional points on the interval of length p(p−1)+1 are exactly the sets proposed in Remark 2.10. The general converse uses a long sequence of holes in adjacent blocks for p ≥ 59 and certified finite calculations through p = 53. [Proof and finite verification](general-converse.md) The question appears on page 896 of Maran, Reddy, Sharma and Tripathi (2018). [Original paper](https://web.iitd.ac.in/~atripath/publications/mixed_van_der_Waerden.pdf)
 
 In the paper's one-based coordinates, one solution is the entire class 1 modulo p. Every other solution consists of one entire residue class different from 1, plus any one point congruent to 1. Each solution has p holes and meets every p-term positive-step progression. Their complements are the maximum progression-free sets. This gives 1+p(p−1) solutions. Permuting the colors of singleton classes leaves the same set of holes.
 

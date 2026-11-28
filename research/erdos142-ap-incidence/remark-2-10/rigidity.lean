@@ -307,22 +307,22 @@ theorem in_interval {p r t : ℕ} (hp : 1 < p) (hr : r < p) (ht : t < p) :
   intro x hx
   apply mem_range.mpr
   rcases mem_insert.mp hx with h|h
-  · have hb:=Nat.mul_le_mul_right p (show t≤p-1 by omega)
+  · have hb:=Nat.mul_le_mul_right p (show t ≤ p-1 by omega)
     omega
   · obtain ⟨j,hj,rfl⟩ := mem_image.mp h
     have hbound:=mem_range.mp hj
     by_cases hz : r=0
     · rw [if_pos hz] at hbound
-      have hb:=Nat.mul_le_mul_right p (show j≤p-1 by omega)
+      have hb:=Nat.mul_le_mul_right p (show j ≤ p-1 by omega)
       omega
     · rw [if_neg hz] at hbound
-      have hb:=Nat.mul_le_mul_right p (show j+1≤p-1 by omega)
+      have hb:=Nat.mul_le_mul_right p (show j+1 ≤ p-1 by omega)
       rw [Nat.succ_mul] at hb
       omega
 
 theorem classification {p : ℕ} (hp : 1 < p) {H : Finset ℕ} (hf : hits p H)
     (hc : H.card ≤ p) (hfull : ∃ r < p, fiber p r ⊆ H) :
-    H∈univ.image (family p) := by
+    H ∈ univ.image (family p) := by
   obtain ⟨r,hr,hs⟩ := hfull
   obtain ⟨t,ht,rfl⟩ := classify_of_fiber hp hf hc hr hs
   apply mem_image.mpr
@@ -330,7 +330,7 @@ theorem classification {p : ℕ} (hp : 1 < p) {H : Finset ℕ} (hf : hits p H)
   · subst r
     refine ⟨none,mem_univ _,?_⟩
     change insert _ _ = insert _ _
-    have hb:=Nat.mul_le_mul_right p (show t≤p-1 by omega)
+    have hb:=Nat.mul_le_mul_right p (show t ≤ p-1 by omega)
     have h₁ : t*p ∈ fiber p 0 := (mem_fiber hp (by omega) hb).mpr (by simp)
     have h₀ : 0*p ∈ fiber p 0 :=
       (mem_fiber hp (by omega) (by simp : 0*p≤(p-1)*p)).mpr (by simp)
@@ -343,7 +343,7 @@ theorem classification {p : ℕ} (hp : 1 < p) {H : Finset ℕ} (hf : hits p H)
 
 theorem boundary_lcm {p : ℕ} (hp : p.Prime) {H : Finset ℕ} (hf : hits p H)
     (hc : H.card ≤ p) {m q : ℕ} (hq : 0 < q) (hu : m+q < p)
-    (hmiss : m*p∉H) (hrun : ∀ i, m < i → i ≤ m+q → i*p∈H) :
+    (hmiss : m*p ∉ H) (hrun : ∀ i, m < i → i ≤ m+q → i*p ∈ H) :
     Nat.lcmUpto q < p := by
   obtain ⟨r,hr,hrp,all⟩ := boundary_divisors hp hf hc hq hu hmiss hrun
   have dvd : Nat.lcmUpto q ∣ r := by
@@ -355,7 +355,7 @@ theorem boundary_lcm {p : ℕ} (hp : p.Prime) {H : Finset ℕ} (hf : hits p H)
 /-- A proper run next to a missing multiple contains O(log p) multiples. -/
 theorem boundary_exponential {p : ℕ} (hp : p.Prime) (hp7 : 7 ≤ p)
     {H : Finset ℕ} (hf : hits p H) (hc : H.card ≤ p) {m q : ℕ} (hq : 0 < q)
-    (hu : m+q < p) (hmiss : m*p∉H) (hrun : ∀ i, m < i → i ≤ m+q → i*p∈H) :
+    (hu : m+q < p) (hmiss : m*p ∉ H) (hrun : ∀ i, m < i → i ≤ m+q → i*p ∈ H) :
     2^(q/2) < p := by
   have h := boundary_lcm hp hf hc hq hu hmiss hrun
   have low := Chebyshev.two_pow_le_mul_lcmUpto q
@@ -376,6 +376,188 @@ theorem boundary_exponential {p : ℕ} (hp : p.Prime) (hp7 : 7 ≤ p)
   have strict := Nat.mul_lt_mul_of_pos_left h (by omega : 0 < q+1)
   omega
 
+/-- In an arbitrary residue column, a proper run can use only two other
+holes to intercept the progressions from its adjacent missing point. -/
+theorem boundary_two_offsets {p : ℕ} (hp : p.Prime) {H : Finset ℕ}
+    (hf : hits p H) (hc : H.card ≤ p) {a q : ℕ} (hq : 0 < q)
+    (hfit : a+q*p ≤ (p-1)*p) (hmiss : a ∉ H)
+    (hrun : ∀ i, 0 < i → i ≤ q → a+i*p ∈ H) :
+    ∃ E : Finset ℕ, E.card ≤ 2 ∧ (∀ e ∈ E, 0 < e ∧ e ≤ q*p) ∧
+       ∀ d, 0 < d → d ≤ q → ∃ e ∈ E, d ∣ e := by
+  classical
+  have pos:=hp.pos
+  have two:=hp.one_lt
+  let t := a/p
+  have ta : t*p ≤ a := Nat.div_mul_le_self ..
+  have atp : a < (t+1)*p := (Nat.div_lt_iff_lt_mul pos).mp (Nat.lt_succ_self t)
+  have tq : t+q ≤ p-1 := Nat.le_of_mul_le_mul_left
+    (show p*(t+q) ≤ p*(p-1) by
+      rw [Nat.mul_comm p (t+q),Nat.add_mul,Nat.mul_comm p (p-1)];omega) pos
+  let v := p-2-(t+q)
+  have before:=many_blocks hf pos 0 t (by omega)
+  simp only [zero_add] at before
+  have premono:=pref_mono H ta
+  have rightfit : a+q*p+1+v*p ≤ (p-1)*p+1 := by
+    by_cases z : t+q=p-1
+    · have : v=0 := by dsimp [v];omega
+      simp [this,hfit]
+    · have hv : t+1+q+v=p-1 := by dsimp [v];omega
+      have he := congrArg (·*p) hv
+      simp only [Nat.add_mul,Nat.one_mul] at he
+      rw [Nat.succ_mul] at atp
+      omega
+  have after:=many_blocks hf pos (a+q*p+1) v rightfit
+  have total:=(pref_le_size H (a+q*p+1+v*p)).trans hc
+  let W := (range (q*p+1)).filter (fun i => a+i ∈ H)
+  have win : pref H a+W.card=pref H (a+q*p+1) := by
+    unfold pref
+    rw [Nat.add_assoc,sum_range_add]
+    simp [W]
+  let P := (range q).image (fun i => (i+1)*p)
+  have inj : Function.Injective (fun i : ℕ => (i+1)*p) := by
+    intro i j h
+    have e:=Nat.eq_of_mul_eq_mul_right pos h
+    omega
+  have pcs : P.card=q := by simp [P,card_image_of_injective _ inj]
+  have sub : P⊆W := by
+    intro x hx
+    obtain ⟨i,hi,rfl⟩:=mem_image.mp hx
+    have hh:=mem_range.mp hi
+    have ok:=Nat.mul_le_mul_right p (show i+1 ≤ q by omega)
+    exact mem_filter.mpr ⟨mem_range.mpr (by omega),hrun _ (by omega) (by omega)⟩
+  let E:=W \ P
+  have ec : E.card ≤ 2 := by
+    have he : E.card = W.card-P.card := card_sdiff_of_subset sub
+    have bound : t+W.card+v ≤ p := by omega
+    have len : p ≤ 2+t+q+v := by dsimp [v];omega
+    omega
+  refine ⟨E,ec,?_,?_⟩
+  · intro e he
+    obtain ⟨hw,_⟩:=mem_sdiff.mp he
+    obtain ⟨hlo,hh⟩:=mem_filter.mp hw
+    have le:=mem_range.mp hlo
+    have ne : e≠0 := by rintro rfl;simp_all
+    omega
+  · intro d hd hdq
+    have dlt : d < p := ((hdq.trans (Nat.le_add_left q t)).trans tq).trans_lt (Nat.sub_lt pos (by decide))
+    have comp:=Nat.mul_le_mul_right p hdq
+    have strict:=Nat.mul_lt_mul_of_pos_right (by omega : p-1 < p) hd
+    rw [Nat.mul_comm p d] at strict
+    obtain ⟨j,hj,hh⟩:=hf a d hd (by omega)
+    have jle:=Nat.mul_le_mul_right d (show j ≤ p-1 by omega)
+    have existsW : j*d ∈ W := mem_filter.mpr ⟨mem_range.mpr (by omega),hh⟩
+    refine ⟨j*d,mem_sdiff.mpr ⟨existsW,?_⟩,dvd_mul_left ..⟩
+    intro hm
+    obtain ⟨i,_,he⟩:=mem_image.mp hm
+    have hdvd : p ∣ j*d := he ▸ dvd_mul_left ..
+    rcases hp.dvd_mul.mp hdvd with h|h
+    · have hjz:=Nat.eq_zero_of_dvd_of_lt h hj
+      simp [hjz,hmiss] at hh
+    · exact (Nat.not_dvd_of_pos_of_lt hd dlt) h
+
+theorem column_lcm_bound {p : ℕ} (hp : p.Prime) {H : Finset ℕ}
+    (hf : hits p H) (hc : H.card ≤ p) {a q : ℕ} (hq : 0 < q)
+    (hfit : a+q*p ≤ (p-1)*p) (hmiss : a ∉ H)
+    (hrun : ∀ i, 0 < i → i ≤ q → a+i*p ∈ H) :
+    Nat.lcmUpto q ≤ (q*p)^2 := by
+  obtain ⟨E,ec,rangeE,meets⟩:=boundary_two_offsets hp hf hc hq hfit hmiss hrun
+  have hpos : 0 < E.prod id := prod_pos (fun i hi => (rangeE i hi).1)
+  have hdvd : Nat.lcmUpto q ∣ E.prod id := by
+    apply Finset.lcm_dvd
+    intro d hd
+    obtain ⟨e,he,de⟩:=meets d (mem_Icc.mp hd).1 (mem_Icc.mp hd).2
+    exact de.trans (dvd_prod_of_mem id he)
+  calc
+    Nat.lcmUpto q ≤ E.prod id := Nat.le_of_dvd hpos hdvd
+    _ ≤ ∏ _ ∈ E, q*p := prod_le_prod' (fun i hi => (rangeE i hi).2)
+    _ = (q*p)^E.card := by simp
+    _ ≤ (q*p)^2 := Nat.pow_le_pow_right (Nat.mul_pos hq hp.pos) ec
+
+def isRun (I : Finset ℕ) : Prop :=
+  ∀ a ∈ I, ∀ b ∈ I, ∀ i, a  ≤  i → i  ≤  b → i ∈ I
+
+def column (H : Finset ℕ) (p r : ℕ) : Finset ℕ :=
+  (range p).filter (fun i => r+i*p  ≤  (p-1)*p ∧ r+i*p ∈ H)
+
+lemma column_advance {p : ℕ} (hp : 0 < p) {H : Finset ℕ} (hf : hits p H)
+    (b i j : ℕ) (ij : i  ≤  j) (fit : b+j*p  ≤  (p-1)*p+1) :
+    pref H (b+i*p)+(j-i)  ≤  pref H (b+j*p) := by
+  have eq : b+i*p+(j-i)*p=b+j*p := by rw [Nat.add_assoc,←Nat.add_mul,Nat.add_sub_of_le ij]
+  simpa only [eq] using many_blocks hf hp (b+i*p) (j-i) (by omega)
+
+theorem two_column_runs {p : ℕ} (hp : 1 < p) {H : Finset ℕ} (hf : hits p H)
+    (hc : H.card  ≤  p) {r : ℕ} (hr : r < p) :
+    ∃ I J : Finset ℕ, column H p r = I∪J ∧ Disjoint I J ∧ isRun I ∧ isRun J := by
+  let S:=column H p r
+  let F:=fun i => pref H (r+i*p)
+  let G:=fun i => pref H (r+i*p+1)
+  let level:=fun h => S.filter (fun i => G i=i+h)
+  have incF {i j : ℕ} (hi : i  ≤  j) (hj : r+j*p ≤ (p-1)*p) :
+      F i+(j-i)  ≤  F j := column_advance (by omega) hf r i j hi (by omega)
+  have incG {i j : ℕ} (hi : i  ≤  j) (hj : r+j*p ≤ (p-1)*p) :
+      G i+(j-i)  ≤  G j := by
+    simpa only [G,show ∀ i, r+1+i*p=r+i*p+1 by intro i;omega] using
+      column_advance (by omega) hf (r+1) i j hi (by omega)
+  have diff (i : ℕ) : G i = F i + (if r+i*p ∈ H then 1 else 0) := pref_succ ..
+  have contains {i : ℕ} (hi : i ∈ S) :
+      i < p ∧ r+i*p ≤ (p-1)*p ∧ r+i*p ∈ H := by
+    obtain ⟨a,b⟩:=mem_filter.mp hi
+    exact ⟨mem_range.mp a,b⟩
+  have lo {i : ℕ} (fit : r+i*p ≤ (p-1)*p) : i  ≤  F i := by
+    have h:=many_blocks hf (by omega) r i (by omega)
+    change i  ≤  pref H (r+i*p)
+    omega
+  have upper (i : ℕ) : G i  ≤  i+2 := by
+    by_cases large : p  ≤  i+2
+    · exact ((pref_le_size ..).trans hc).trans large
+    let q:=p-2-i
+    have z : i+q=p-2 := by dsimp [q];omega
+    have mulEq:=congrArg (·*p) z
+    simp only [Nat.add_mul] at mulEq
+    have endEq : (p-2)*p+p=(p-1)*p := by
+      rw [←Nat.succ_mul,show (p-2).succ=p-1 by omega]
+    have h:=many_blocks hf (by omega) (r+i*p+1) q (by omega)
+    have tot:=(pref_le_size H (r+i*p+1+q*p)).trans hc
+    change pref H (r+i*p+1) ≤ i+2
+    omega
+  have runs (h : ℕ) : isRun (level h) := by
+    intro a ha b hb i hai hib
+    obtain ⟨ha,hea⟩ := mem_filter.mp ha
+    obtain ⟨hb,heb⟩ := mem_filter.mp hb
+    have info:=contains hb
+    have lim:=Nat.mul_le_mul_right p hib
+    have fit : r+i*p ≤ (p-1)*p := by omega
+    have left:=incG hai fit
+    have right:=incG hib info.2.1
+    have lower:=incF hib info.2.1
+    have db:=diff b
+    rw [if_pos info.2.2] at db
+    change G a=a+h at hea
+    change G b=b+h at heb
+    have eq : G i=i+h := by omega
+    have di:=diff i
+    have hi : r+i*p ∈ H := by by_contra hn;rw [if_neg hn] at di;omega
+    exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_range.mpr (by omega),fit,hi⟩,eq⟩
+  refine ⟨level 1,level 2,?_,?_,runs 1,runs 2⟩
+  · ext i
+    constructor
+    · intro hi
+      have info:=contains hi
+      have d:=diff i
+      rw [if_pos info.2.2] at d
+      have l:=lo info.2.1
+      have u:=upper i
+      by_cases eq : G i=i+1
+      · exact mem_union_left _ (mem_filter.mpr ⟨hi,eq⟩)
+      · exact mem_union_right _ (mem_filter.mpr ⟨hi,by change G i=i+2;omega⟩)
+    · intro h
+      rcases mem_union.mp h with h|h <;> exact (mem_filter.mp h).1
+  · apply disjoint_left.mpr
+    intro i ha hb
+    have h1 : G i=i+1 := (mem_filter.mp ha).2
+    have h2 : G i=i+2 := (mem_filter.mp hb).2
+    omega
+
 end MixedRigidity
 #print axioms MixedRigidity.cover
 #print axioms MixedRigidity.proposed_card
@@ -392,3 +574,8 @@ end MixedRigidity
 
 #print axioms MixedRigidity.boundary_lcm
 #print axioms MixedRigidity.boundary_exponential
+
+#print axioms MixedRigidity.boundary_two_offsets
+#print axioms MixedRigidity.column_lcm_bound
+
+#print axioms MixedRigidity.two_column_runs
